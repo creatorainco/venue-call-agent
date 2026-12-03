@@ -32,8 +32,13 @@ the things an agent gets wrong here specifically.
   `erasableSyntaxOnly` is on so the typechecker catches them first.
 - Imports carry the `.ts` extension.
 - 4 spaces, single quotes, LF. Copied from platform-backend, not from the frontends.
-- No runtime dependencies. Two dev-only packages. Keep it that way unless there is a real reason —
-  the three-minute cold start is the point.
+- Three runtime dependencies, pinned exactly, and no fourth without a real reason: `ws` (Node 22
+  has a WebSocket client and no server), `@google-cloud/speech` (streaming recognition is gRPC
+  only) and `google-auth-library` (credentials for the REST calls). Synthesis and the intent model
+  go over `fetch`, not an SDK. `test/dependencies.test.ts` holds the set closed. The mock, the
+  eval and every test but the stream server's (`test/server.test.ts`, which needs `ws`) still run
+  on a clone with nothing installed — the three-minute cold start is the point. Keep the server's
+  imports out of everything else, so it stays one file that needs `npm ci`.
 
 ## The testing rule, stated once
 
@@ -53,4 +58,6 @@ fixes it. A test that quietly defends a bug is worse than no test.
 | what "tune it" means | `docs/TUNING.md` and `src/tuning/liveDefaults.ts` |
 | what is broken and known | `docs/LIMITS.md` |
 | what green does not prove | `docs/WHAT-CANNOT-BE-TESTED.md` |
+| how to stop every call, read one call, and the alerts | `docs/RUNBOOK.md` |
+| where a call's audio and words go, and for how long | `docs/DATA-FLOW.md` |
 | what the backend does not do yet | `docs/LIMITS.md` §2–§5, and `known_divergences` in `contract/seam4.json` |

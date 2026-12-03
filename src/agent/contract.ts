@@ -17,6 +17,7 @@
  * repository applies to it unchanged.
  */
 
+import type { IntentSource } from '../seam/types.ts';
 import type { AnswererKind, CallbackReason, FactTopic } from '../seam/types.ts';
 
 export type ToolName =
@@ -58,6 +59,28 @@ export interface AgentTurn {
     endCall: boolean;
     /** Free-text, for the transcript only. Never spoken. */
     note?: string;
+    /**
+     * How long deciding this turn took, when the agent measured it (I3P-03, I3P-13): the intent
+     * classifier, which stage decided, and the backend calls after it. Numbers only, never text.
+     */
+    timing?: { intent_ms: number; intent_source: IntentSource; seam_ms: number };
+}
+
+/** How a turn was heard, when the bridge knows more than the words. */
+export interface HeardInfo {
+    /**
+     * Ended on a still interim, before the recogniser's final (PERF-A): possibly the head of a
+     * longer sentence. The call must not end on a model's reading of it.
+     */
+    early?: boolean;
+    /**
+     * it-05, the person cut-in: the carrier's answering-machine detection says a PERSON answered,
+     * after this agent took them for a voicemail. The same words are heard again with this set.
+     * From here the agent treats the line as a person: it never takes it for a machine again,
+     * reports `report_answerer: human` once, and answers them in the conversation. It must never
+     * return the voicemail script on this call again; the call loop also strips it if one does.
+     */
+    person?: boolean;
 }
 
 export interface CallAgent {
@@ -70,7 +93,13 @@ export interface CallAgent {
     open(): Promise<AgentTurn>;
 
     /** Something was said to us. Verbatim, not summarised. */
-    hear(utterance: string): Promise<AgentTurn>;
+    hear(utterance: string, heard?: HeardInfo): Promise<AgentTurn>;
+
+    /**
+     * Optional. What will probably be heard next, before it is final: an agent may start working
+     * it out early (the cascade starts its intent model). Never answered, never spoken from.
+     */
+    prefetch?(utterance: string): void;
 }
 
 /** What a transcript looks like once a call is over. Assert on this, never on audio. */
@@ -85,8 +114,11 @@ export interface CallTranscript {
     /** Every sentence the agent spoke, flattened, in order. */
     spoken: string[];
     ended: boolean;
-    /** Why the call stopped: the agent hung up, the fixture ran out, or a refusal ended it. */
-    endedBecause: 'agent_ended' | 'transcript_exhausted' | 'seam_refusal' | 'seam_unavailable';
+    /**
+     * Why the call stopped: the agent hung up, the fixture ran out, a refusal ended it, or our own
+     * code threw (`internal_error`: only an audio call has a supervisor to catch it).
+     */
+    endedBecause: 'agent_ended' | 'transcript_exhausted' | 'seam_refusal' | 'seam_unavailable' | 'internal_error';
     /** Set when the seam ended it. */
     refusalReason?: string;
 }

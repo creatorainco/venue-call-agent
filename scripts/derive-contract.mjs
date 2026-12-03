@@ -47,6 +47,9 @@ import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+// The warm-up's copy of the disclosure (a synthesis cache key, never spoken): checked here so a
+// changed backend sentence shows up as drift, not as a silently colder first call.
+import { DISCLOSURE_CACHE_KEY } from '../src/agent/warmSentences.ts';
 
 const CONTRACT_PATH = fileURLToPath(new URL('../contract/seam4.json', import.meta.url));
 const FIXTURES_PATH = fileURLToPath(new URL('../src/mock/fixtures/scenarios.json', import.meta.url));
@@ -57,6 +60,7 @@ const SOURCES = {
     service: 'src/infrastructure/services/venueCall.service.ts',
     kb: 'src/helpers/emails/venueOperationsKb.ts',
     script: 'src/helpers/location/venueCallScript.ts',
+    compLine: 'src/helpers/emails/venueCompLine.ts',
     routes: 'src/infrastructure/routes/reservations.routes.ts',
     token: 'src/helpers/location/venueCallToken.ts',
     record: 'src/helpers/location/venueCallRecord.ts',
@@ -136,6 +140,12 @@ const orderedMembers = (text, constName) => {
     if (open < 0 || close < 0) return null;
     const out = [...text.slice(open, close).matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
     return out.length ? out : null;
+};
+
+/** `export const NAME = 123;` for each name, as strings in the order given, or null if any is missing. */
+const numberConsts = (text, names) => {
+    const out = names.map((name) => new RegExp(`\\b${name}\\s*(?::[^=]+)?=\\s*([\\d_]+)\\s*;`).exec(text)?.[1]?.replace(/_/g, ''));
+    return out.every((v) => v !== undefined) ? out : null;
 };
 
 const stringConst = (text, name) => {
@@ -245,12 +255,25 @@ const enumObject = (text, name) => {
  * Copy TypeScript files out of git into a fresh temporary directory and import them. Node erases
  * the types; a type-only import is erased with them. Returns the modules keyed as given, or a
  * string saying why it could not — never a partial set.
+ *
+ * `aliases` maps a backend import specifier (`@helpers/emails/venueCompLine`, with or without
+ * `.js`) to the name of ANOTHER file in `files`, and only that exact specifier is rewritten to
+ * the sibling copy. v4 of the script gained one real import, the fixed comp sentence (C-225), and
+ * without this the builders stopped loading. Any import NOT named here is left alone and still
+ * fails to load, which is reported as COULD NOT EXTRACT, never as clean.
  */
-const loadTs = async (files) => {
+const loadTs = async (files, aliases = {}) => {
     const dir = mkdtempSync(join(tmpdir(), 'derive-contract-'));
     try {
         writeFileSync(join(dir, 'package.json'), '{"type":"module"}\n');
-        for (const [name, text] of Object.entries(files)) writeFileSync(join(dir, `${name}.ts`), text);
+        const rewrite = (text) => Object.entries(aliases).reduce(
+            (out, [spec, name]) => out.replace(
+                new RegExp(`(from\\s+)(['"])${spec.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}(?:\\.js)?\\2`, 'g'),
+                `$1$2./${name}.ts$2`,
+            ),
+            text,
+        );
+        for (const [name, text] of Object.entries(files)) writeFileSync(join(dir, `${name}.ts`), rewrite(text));
         const out = {};
         for (const name of Object.keys(files)) out[name] = await import(pathToFileURL(join(dir, `${name}.ts`)).href);
         return out;
@@ -276,6 +299,8 @@ const positiveControl = async () => {
         router.post('/thing', handler);
         export interface FakeShape { one: string; two: { nested: string }; three: number; }
         export const FAKE_VERSION = 'v/9';
+        export const FAKE_MAX = 2_000;
+        export const FAKE_MIN: number = 7;
         export const FAKE_SENTENCE =
             'Zip — zap, it\\'s zop.';
         export const FAKE_FACTS: Fact[] = [
@@ -310,12 +335,21 @@ const positiveControl = async () => {
     const loaded = await loadTs({
         sample: 'import type { Nothing } from \'@nowhere/at-all\';\nexport const answer = (n: number): string => `n=${n}`;\n',
     });
+    const aliased = await loadTs({
+        word: 'export const WORD = \'plugh\';\n',
+        user: 'import { WORD } from \'@fake/place/word.js\';\nexport const said = `${WORD}!`;\n',
+    }, { '@fake/place/word': 'word' });
+    const unmapped = await loadTs({
+        user: 'import { WORD } from \'@fake/place/word.js\';\nexport const said = WORD;\n',
+    }, { '@fake/place/other': 'other' });
     const checks = [
         ['unionMembers', unionMembers(SAMPLE, 'FakeReason'), ['alpha', 'beta']],
         ['arrayMembers', arrayMembers(SAMPLE, 'FAKE_TOPICS'), ['delta', 'gamma']],
         ['routePaths', routePaths(SAMPLE), ['/thing']],
         ['interfaceFields', interfaceFields(SAMPLE, 'FakeShape'), ['one', 'three', 'two']],
         ['stringConst', [stringConst(SAMPLE, 'FAKE_VERSION')], ['v/9']],
+        ['numberConsts', numberConsts(SAMPLE, ['FAKE_MAX', 'FAKE_MIN']), ['2000', '7']],
+        ['numberConsts (one missing)', numberConsts(SAMPLE, ['FAKE_MAX', 'FAKE_GONE']), null],
         ['orderedMembers', orderedMembers(SAMPLE, 'FAKE_RANK'), ['zeta', 'eta', 'theta']],
         ['constSentence', constSentence(SAMPLE, 'FAKE_SENTENCE'), 'Zip — zap, it\'s zop.'],
         ['factsById', factsById(SAMPLE, 'FAKE_FACTS'), { 'first-one': 'Qux\'s quux, "quoted".', 'second-one': 'Corge.' }],
@@ -327,6 +361,8 @@ const positiveControl = async () => {
         ['campaignRule (unresolvable member)',
             campaignRule(SAMPLE.replace('FAKE_ENUM.ON', 'FAKE_ENUM.GONE'), ENUM_SAMPLE, 'FAKE_KEEPERS', 'FAKE_ENUM'), null],
         ['loadTs (type-only import erased)', typeof loaded === 'string' ? loaded : loaded.sample.answer(7), 'n=7'],
+        ['loadTs (named alias resolved to a sibling copy)', typeof aliased === 'string' ? aliased : aliased.user.said, 'plugh!'],
+        ['loadTs (an import nobody mapped still fails)', typeof unmapped, 'string'],
     ];
     return checks.filter(([, got, want]) => JSON.stringify(got) !== JSON.stringify(want));
 };
@@ -391,6 +427,9 @@ const show = (file) => {
 const service = show(SOURCES.service);
 const kb = show(SOURCES.kb);
 const scriptSrc = show(SOURCES.script);
+// Read only when the script imports it: refs before v4 (C-225) have no such file.
+const COMP_LINE_IMPORT = '@helpers/emails/venueCompLine';
+const compLineSrc = scriptSrc.includes(COMP_LINE_IMPORT) ? show(SOURCES.compLine) : null;
 const routes = show(SOURCES.routes);
 const tokenSrc = show(SOURCES.token);
 const recordSrc = show(SOURCES.record);
@@ -421,6 +460,7 @@ const observed = {
     'callback reasons': unionMembers(service, 'CallbackReason'),
     'answerer kinds': unionMembers(service, 'AnswererKind'),
     'context fields': interfaceFields(service, 'VenueCallContext'),
+    'call-answerer: response fields (VenueCallAnswerer)': interfaceFields(service, 'VenueCallAnswerer'),
     'seam routes': routePaths(routes).filter((r) => r.startsWith('/call-')),
     'script version': [stringConst(scriptSrc, 'VENUE_CALL_SCRIPT_VERSION')],
     'token version prefix': [stringConst(tokenSrc, 'const VERSION')],
@@ -430,10 +470,13 @@ const observed = {
     'campaign rule: case-insensitive': rule && [String(rule.caseInsensitive)],
     'campaign rule: every status the backend knows': rule && rule.known,
     'sentence: disclosure (VENUE_CALL_DISCLOSURE)': wrap(constSentence(scriptSrc, 'VENUE_CALL_DISCLOSURE')),
+    'sentence: disclosure, pre-rendered at warm-up (src/agent/warmSentences.ts)': wrap(constSentence(scriptSrc, 'VENUE_CALL_DISCLOSURE')),
     'sentence: who_we_are (VENUE_OPERATIONS_FACTS)': wrap(facts?.['who-we-are']),
     'sentence: what_the_creator_will_do (VENUE_OPERATIONS_FACTS)': wrap(facts?.['what-the-creator-will-do']),
     'sentences: call-event replies, branch by branch (eventSentence)': eventReturns,
     'call-event: a report that says nothing (eventSentence returns \'\')': eventReturns && [String(eventReturns.includes(''))],
+    'call_ended: end reasons, in order (VENUE_CALL_END_REASONS)': orderedMembers(service, 'VENUE_CALL_END_REASONS'),
+    'call_ended: turn caps (VENUE_CALL_MAX_TURNS, VENUE_CALL_MAX_TURN_CHARS)': numberConsts(service, ['VENUE_CALL_MAX_TURNS', 'VENUE_CALL_MAX_TURN_CHARS']),
 };
 
 const ctx = fixtures.default_context;
@@ -444,6 +487,7 @@ const expected = {
     'callback reasons': [...contract.callback_reasons].sort(),
     'answerer kinds': [...contract.answerer_kinds].sort(),
     'context fields': [...contract.routes[0].response_fields].sort(),
+    'call-answerer: response fields (VenueCallAnswerer)': [...(contract.routes.find((r) => r.path === '/reservations/call-answerer')?.response_fields ?? [])].sort(),
     'seam routes': contract.routes.map((r) => r.path.replace('/reservations', '')).sort(),
     'script version': [contract.script_version],
     'token version prefix': [contract.token.version_prefix],
@@ -453,10 +497,15 @@ const expected = {
     'campaign rule: case-insensitive': [String(contract.campaign_rule.case_insensitive)],
     'campaign rule: every status the backend knows': [...contract.campaign_rule.known_statuses].sort(),
     'sentence: disclosure (VENUE_CALL_DISCLOSURE)': [ctx.disclosure_sentence],
+    'sentence: disclosure, pre-rendered at warm-up (src/agent/warmSentences.ts)': [DISCLOSURE_CACHE_KEY],
     'sentence: who_we_are (VENUE_OPERATIONS_FACTS)': [fixtures.default_facts.who_we_are.say],
     'sentence: what_the_creator_will_do (VENUE_OPERATIONS_FACTS)': [fixtures.default_facts.what_the_creator_will_do.say],
     'sentences: call-event replies, branch by branch (eventSentence)': EVENT_SENTENCE_KEYS.map((k) => fixtures.event_sentences[k] ?? `(no mock key ${k})`),
     'call-event: a report that says nothing (eventSentence returns \'\')': [String(Object.values(fixtures.event_sentences).includes(''))],
+    'call_ended: end reasons, in order (VENUE_CALL_END_REASONS)': contract.call_ended?.end_reasons ?? [],
+    'call_ended: turn caps (VENUE_CALL_MAX_TURNS, VENUE_CALL_MAX_TURN_CHARS)': contract.call_ended
+        ? [String(contract.call_ended.turns.max_items), String(contract.call_ended.turns.max_text_chars)]
+        : [],
 };
 
 function wrap(s) {
@@ -468,7 +517,12 @@ if (noExec) {
     console.log('--no-exec: the backend\'s sentence builders were NOT run. The opening, voicemail,');
     console.log('system instruction and fact answers are unverified on this run, not verified.\n');
 } else {
-    const mods = await loadTs({ venueCallScript: scriptSrc, venueOperationsKb: kb });
+    const mods = compLineSrc === null
+        ? await loadTs({ venueCallScript: scriptSrc, venueOperationsKb: kb })
+        : await loadTs(
+            { venueCallScript: scriptSrc, venueOperationsKb: kb, venueCompLine: compLineSrc },
+            { [COMP_LINE_IMPORT]: 'venueCompLine' },
+        );
     const S = typeof mods === 'string' ? null : mods.venueCallScript;
     const K = typeof mods === 'string' ? null : mods.venueOperationsKb;
     const usable = S && K && typeof S.buildVenueCallScript === 'function'
@@ -489,6 +543,7 @@ if (noExec) {
             compTerms: bi.comp_terms,
             contactEmail: bi.contact_email,
             stillActive: ctx.still_active,
+            callbackNumber: bi.callback_number ?? null,
         };
         const sentence = (topic, over = {}) => {
             const f = K.venueFactSentence(topic, { ...inputs, ...over });
@@ -500,6 +555,8 @@ if (noExec) {
         expected['builder: disclosure'] = [ctx.disclosure_sentence];
         observed['builder: opening beats (in order)'] = Array.isArray(script.beats) ? script.beats.map((b, i) => `${i + 1}. ${b}`) : null;
         expected['builder: opening beats (in order)'] = ctx.opening_script.map((b, i) => `${i + 1}. ${b}`);
+        observed['builder: closing sentence'] = wrap(script.close);
+        expected['builder: closing sentence'] = [ctx.closing_sentence ?? '(the mock has no closing sentence)'];
         observed['builder: voicemail'] = wrap(script.voicemail);
         expected['builder: voicemail'] = [ctx.voicemail_script];
         observed['builder: system instruction'] = wrap(S.buildVenueCallInstruction(script, K.VENUE_FACT_TOPICS));

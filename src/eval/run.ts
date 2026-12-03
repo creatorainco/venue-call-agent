@@ -5,6 +5,7 @@
  *
  *     npm run eval                    every fixture, against the reference stub
  *     npm run eval -- --only=who      just the fixtures whose name contains "who"
+ *     npm run eval -- --red-team    the red-team conversations instead (test/fixtures/red-team)
  *     npm run eval -- --verbose       print every check, passed ones too, and the quoted/glue count
  *                                     (the transcript itself: `npm run harness -- --fixture=<name>`)
  *     npm run eval -- --agent=live    against the real agent, once the Gemini Live adapter exists
@@ -16,9 +17,11 @@
  */
 
 import { replay, type AgentFactory } from '../harness/replay.ts';
-import { isEntryPoint, loadFixtures } from '../harness/fixtures.ts';
+import { isEntryPoint, loadFixtures, loadRedTeam } from '../harness/fixtures.ts';
 import { score, rubricControl, type FixtureScore } from './rubric.ts';
 import { createScriptedStub } from '../agent/scriptedStub.ts';
+import { createCascadeAgent } from '../agent/cascadeAgent.ts';
+import { createKeywordClassifier } from '../agent/intent.ts';
 
 function arg(name: string): string | undefined {
     const hit = process.argv.find((a) => a.startsWith(`--${name}=`));
@@ -36,14 +39,17 @@ const has = (name: string) => process.argv.includes(`--${name}`);
  */
 export function agentFactory(kind: string): AgentFactory {
     if (kind === 'stub') return ({ seam }) => createScriptedStub({ seam });
+    // The cascade, offline: its keyword stage only, so the eval needs no Google account. The
+    // model stage is measured by the ADC-gated test and the soak, not here.
+    if (kind === 'cascade') return ({ seam }) => createCascadeAgent({ seam, intents: createKeywordClassifier() });
     throw new Error(
-        `no agent named "${kind}". Only "stub" exists today; "live" is the Gemini Live adapter, not built yet. ` +
-        'Wire it in src/eval/run.ts when it lands, and keep the stub so the two can be compared.',
+        `no agent named "${kind}". "stub" and "cascade" exist; "live" is the Gemini Live challenger, not built yet. ` +
+        'Wire it in src/eval/run.ts when it lands, and keep the stub so they can be compared.',
     );
 }
 
-export async function runEval(options: { agent?: string; only?: string; verbose?: boolean } = {}) {
-    const fixtures = loadFixtures(options.only);
+export async function runEval(options: { agent?: string; only?: string; verbose?: boolean; redTeam?: boolean } = {}) {
+    const fixtures = options.redTeam ? loadRedTeam(options.only) : loadFixtures(options.only);
     const make = agentFactory(options.agent ?? 'stub');
 
     const scores: FixtureScore[] = [];
@@ -63,7 +69,7 @@ if (isEntryPoint(import.meta.url)) {
     const verbose = has('verbose');
     const only = arg('only');
 
-    const { scores } = await runEval({ agent: agentKind, ...(only ? { only } : {}), verbose });
+    const { scores } = await runEval({ agent: agentKind, ...(only ? { only } : {}), verbose, redTeam: has('red-team') });
 
     // 🔴 The control, before any verdict.
     const broken = rubricControl(scores);

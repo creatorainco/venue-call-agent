@@ -47,18 +47,34 @@ number is readable; `npm run contract:derive` is what holds it true.
 
 ---
 
-## 4. Fixed: one call is one ledger row. Three fields are still not recorded
+## 4. Fixed: one call is one ledger row, and the end of a call is reported
 
 The backend writes **one** ledger row per call, keyed by the `attempt_id` inside the token; every
 later event of that call folds into it, and the attempt number counts calls, not events. A re-dial
 must therefore carry a token minted with a **new** `attempt_id` — reuse one and the second call
 folds into the first and the daily attempt count never sees it.
 
-Still not written, because nothing reports them: the **number actually dialled**, the **call's
-duration** and the **consent jurisdiction** the call was placed under. All three are known only
-when a call ends, and the backend has no call-complete route to receive them. The missing endpoint
-is the bug; this repository should not invent a place to keep them. The seam routes also have no
-rate limit of their own yet. **Owner: the backend.**
+The end of a call now has a route. Since backend 9db9c705f (TASK-3753 s4) `call-event` takes a
+fourth kind, `call_ended`, carrying `seq`, `end_reason`, `disclosure_heard` and the `turns`; the
+turns go to a staff-only transcript table that expires 90 days out, and the same or an older `seq`
+is a no-op (`replay: true`). Its shape is `call_ended` in `contract/seam4.json`. The **duration**
+and **who answered** come from the carrier, on the backend's signed `/webhooks/twilio/voice-status`,
+not from this repository. The **number dialled** and the **consent jurisdiction** belong to the
+dial: the backend stamps them when it places the call (a DB CHECK requires both on a live row), so
+nothing here reports them either. The runtime posts one `call_ended` per call (`seq` 1) from the
+supervisor's `finally`, after the hangup, on every way out, including a SIGTERM drain
+(`end_reason: shutdown`). It is best-effort, bounded by `SEAM_TIMEOUT_MS`: a failed post is one
+redacted log line, and that call's ledger row then carries no transcript. The drain gives a live
+call `DRAIN_GRACE_MS` (6.5 s) to end on its own, then `DRAIN_SETTLE_MS` (the seam timeout plus
+0.5 s) for the report, 9.5 s in all, inside Cloud Run's 10 s.
+
+The seam routes are rate-limited, and the previous version of this page said they were not. All
+three carry the backend's `publicTenantReadRateLimiter`: 120 requests per IP per 15 minutes, then a
+429. One call makes one `call-context`, a handful of `call-fact` and `call-event` posts and one
+`call_ended`, so a single call is nowhere near it; a burst of calls from one egress IP is what
+would reach it, and a 429 reads to the client as `SeamUnavailable` (`HTTP 429`), handled exactly
+like a backend outage. A limiter keyed by attempt rather than by IP is planned on the backend
+(TASK-3753 s5). **Owner: the backend.**
 
 ---
 
@@ -68,6 +84,14 @@ The backend does not yet hold an authored comp clause for any campaign, so a ven
 paying?" gets the honest deferral on every call. The mock's default scenario reproduces that; the
 `comp-known` scenario is the world after the clause exists. `contract/seam4.json` records it under
 `known_divergences` as `comp-clause`.
+
+`venue-precall/v4` (backend C-225) put ONE fixed comp sentence, written in the backend, into the
+opening's third beat and the voicemail. `venue-precall/v5` (TASK-3753 C4) dropped it again: the
+third beat is now only "We wanted your team to know ahead of time...", and the opening says nothing
+about who pays. The `comp_terms` answer still defers either way. The mock copies the opening
+verbatim from the backend's builders and nothing in `src/` or the fixtures holds it; the fixtures
+still allow comp words only inside a backend sentence (`must_not_improvise_matching`), which under
+v5 means never, since no backend sentence on the default path carries one.
 
 ⚠️ Do not reach for other prose on the campaign because it is the only text available. A bot
 telling a restaurant its comp is a line of product marketing copy is exactly the fabrication this
@@ -120,6 +144,14 @@ work. That was wrong and is corrected. The accurate line:
 **Owner: unassigned, and it should not be.** It is the only item on this page that will stop
 work rather than merely be wrong.
 
+**The cascade needs neither (2026-11-13, CORE-A11 / C2).** The first-call brain is the cascade
+(`src/agent/cascade.ts`), and it authenticates every Google call with Application Default
+Credentials: the runtime service account on Cloud Run, `gcloud auth application-default login` on
+a laptop. `src/config.ts` no longer reads `VENUE_CALL_SECRET`, `GEMINI_API_KEY` or
+`SPEECH_TO_TEXT_CREDENTIALS`, and `test/importBoundary.test.ts` fails the build if anything under
+`src/` names one again. The two keys above belong to the Live challenger and the independent
+transcriber only; `VENUE_CALL_SECRET` belongs to `scripts/mint-token.mjs`, which is dev tooling.
+
 ---
 
 ## 10. The Live API is in PREVIEW, on both ends, and nothing guarantees it
@@ -160,7 +192,23 @@ for AI voice agents. That is an argument for the carrier work, not a reason to d
 
 ---
 
-## 12. Merge rules
+## 12. The cascade's own limits
+
+- **Four fixed sentences.** `src/agent/phrases.ts` holds the only words an agent says that the
+  backend did not send: ask for a member of staff, apologise for a wrong number, and two closes.
+  None states a fact. Moving them behind the seam is open work for the contract, not this repo.
+- **Synthesis request size and rate (CS-04).** Google refuses a synthesis input over 5,000 bytes
+  and Chirp 3 HD takes no SSML; `src/speech/tts.ts` refuses both locally, before any request.
+  Chirp 3 HD voices allow 200 requests a minute per project. The sha256 cache and the
+  pre-rendered disclosure keep a call to a handful of requests, so at concurrency 1 and five
+  instances the cap is not reached, but nothing here enforces it.
+- **The intent model can only be measured with ADC.** `test/cascade.test.ts` has one test that
+  talks to real Google, skipped unless `CASCADE_ADC_TEST=1`; it spends, so it is run by hand, never
+  in CI. The eval runs the cascade offline on its keyword stage (`npm run eval -- --agent=cascade`).
+
+---
+
+## 13. Merge rules
 
 `main` and `dev` both require a pull request, one approving review and the `verify` check, and
 refuse force-pushes and deletion. Read your own diff for keys before you push.

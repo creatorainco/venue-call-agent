@@ -72,13 +72,111 @@ export const FACT_TOPICS: readonly FactTopic[] = [
     'still_active',
 ];
 
-export type EventKind = 'unanswered_question' | 'human_callback' | 'answerer_reported';
+export type EventKind = 'unanswered_question' | 'human_callback' | 'answerer_reported' | 'call_ended';
 
 export const EVENT_KINDS: readonly EventKind[] = [
     'unanswered_question',
     'human_callback',
     'answerer_reported',
+    'call_ended',
 ];
+
+/** `call_ended` only: how the call ended, as the runtime saw it. The backend's `end_reason`. */
+export type EndReason =
+    | 'completed'
+    | 'venue_hung_up'
+    | 'max_duration'
+    | 'silence_timeout'
+    | 'refused'
+    | 'stream_error'
+    | 'shutdown';
+
+export const END_REASONS: readonly EndReason[] = [
+    'completed',
+    'venue_hung_up',
+    'max_duration',
+    'silence_timeout',
+    'refused',
+    'stream_error',
+    'shutdown',
+];
+
+/** The backend's caps on one `call_ended` report (Joi, swagger): beyond either, the POST is a 400. */
+export const MAX_TURNS = 200;
+export const MAX_TURN_CHARS = 2000;
+
+export interface Turn extends TurnStageTimings {
+    speaker: 'agent' | 'venue';
+    text: string;
+    /** Milliseconds from the start of the call, when known. */
+    at_ms?: number | null;
+}
+
+/** Which stage decided an intent: a keyword cue, the model, or the fallback when both failed. */
+export type IntentSource = 'keyword' | 'model' | 'fallback';
+
+/**
+ * Optional per-turn stage timings (I3P-03, I3P-13), so dead air can be split by stage.
+ *
+ * Two kinds of number, named by the plan and kept apart here:
+ *   - POINTS on the call clock (ms from the start of the call, like `at_ms`): `venue_end_ms` (the
+ *     last audible frame of the venue's turn), `stt_final_ms` (the recogniser's final arrived),
+ *     `tts_first_byte_ms` (synthesis returned audio for the sentence) and `first_frame_out_ms` (its
+ *     first frame was written to the line).
+ *   - DURATIONS: `intent_ms` (the classifier, keyword or model) and `seam_ms` (the backend calls
+ *     the turn needed after the intent was known), with `intent_source` saying who decided.
+ *
+ * A venue turn carries `venue_end_ms` and `stt_final_ms`; the FIRST agent sentence of a reply
+ * carries the rest. Every field is optional: a turn the runtime could not time carries none.
+ *
+ * 🔴 NOT ON THE WIRE YET. The backend's Joi schema for `turns` takes `speaker`, `text` and `at_ms`
+ * and refuses any other key, so a report carrying these would be a 400 and the transcript would be
+ * lost. `TURN_WIRE_FIELDS` is what the supervisor posts; the timings go to a `turn_timing` log line
+ * (numbers and the source word, never text) until the backend lists them. `contract/seam4.json`
+ * `call_ended.turns.stage_fields` and the `turn-stage-timings` divergence say the same.
+ */
+export interface TurnStageTimings {
+    venue_end_ms?: number;
+    stt_final_ms?: number;
+    intent_ms?: number;
+    intent_source?: IntentSource;
+    seam_ms?: number;
+    tts_first_byte_ms?: number;
+    first_frame_out_ms?: number;
+}
+
+/** The turn fields the backend accepts today, in contract order. */
+export const TURN_WIRE_FIELDS = ['speaker', 'text', 'at_ms'] as const;
+
+/** The optional stage timings, in contract order. Agent-side only until the backend accepts them. */
+export const TURN_STAGE_FIELDS = [
+    'venue_end_ms',
+    'stt_final_ms',
+    'intent_ms',
+    'intent_source',
+    'seam_ms',
+    'tts_first_byte_ms',
+    'first_frame_out_ms',
+] as const;
+
+export const INTENT_SOURCES: readonly IntentSource[] = ['keyword', 'model', 'fallback'];
+
+/** The turn as the backend accepts it: the wire fields only, in contract order. */
+export function wireTurn(turn: Turn): Turn {
+    const out: Turn = { speaker: turn.speaker, text: turn.text };
+    if (turn.at_ms !== undefined) out.at_ms = turn.at_ms;
+    return out;
+}
+
+/** The stage timings a turn carries, or null when it carries none. */
+export function stageTimings(turn: Turn): TurnStageTimings | null {
+    const out: Record<string, number | string> = {};
+    for (const field of TURN_STAGE_FIELDS) {
+        const value = turn[field];
+        if (value !== undefined) out[field] = value;
+    }
+    return Object.keys(out).length ? out as TurnStageTimings : null;
+}
 
 export type CallbackReason =
     | 'wants_to_cancel'
@@ -123,11 +221,30 @@ export interface CallContext {
     when: { spoken_time: string; local_date: string | null };
     disclosure_sentence: string;
     opening_script: string[];
+    /**
+     * Script v7 (backend it-10): the last sentence of a live call. It names the business and the
+     * number of the line that called (47 CFR 64.1200(b)). Absent from an older backend; the agent
+     * then closes with its fixed phrases, as before.
+     */
+    closing_sentence?: string;
     voicemail_script: string;
     system_instruction: string;
     answerable_topics: string[];
     script_version: string;
+    /**
+     * it-21 (I3P-06): the `call-fact` answer for every topic that cannot change during the call,
+     * read at the same moment as the rest of the context. The runtime renders them while the
+     * disclosure plays and answers those questions without a second round trip.
+     *
+     * 🔴 `still_active` is never one of them: a booking cancelled mid-call must change that answer,
+     * so it is always asked live. Optional, because a backend from before it-21 does not send it;
+     * every topic it does not carry is asked live as before (slower, not broken).
+     */
+    static_facts?: FactAnswer[];
 }
+
+/** The topics `static_facts` may carry: every topic but `still_active`, in contract order. */
+export const STATIC_FACT_TOPICS: readonly FactTopic[] = FACT_TOPICS.filter((t) => t !== 'still_active');
 
 /**
  * `POST /reservations/call-fact`.
@@ -149,6 +266,17 @@ export interface CallEventInput {
     question_verbatim?: string | null;
     reason?: CallbackReason | null;
     answerer?: AnswererKind | null;
+    /**
+     * `call_ended` only (required there): the report counter. The same or an older `seq` is a no-op
+     * on the backend, so a retry reuses its `seq` and a later, fuller report carries a higher one.
+     */
+    seq?: number;
+    /** `call_ended` only (required there). */
+    end_reason?: EndReason;
+    /** `call_ended` only (required there): whether the venue heard the full AI disclosure. */
+    disclosure_heard?: boolean;
+    /** `call_ended` only (required there). Staff-only on the backend; never logged on either side. */
+    turns?: Turn[];
 }
 
 export interface CallEventResult {
@@ -158,9 +286,13 @@ export interface CallEventResult {
      *
      * 🔴 THE AGENT MAY NOT SPEAK A DEFERRAL BEFORE THIS RETURNS. The promise "someone will follow
      * up" is only true once the row exists, because the row IS the queue. Empty string for
-     * `answerer_reported` — nothing is said to the venue on that one.
+     * `answerer_reported` and `call_ended` — nothing is said to the venue on either.
      */
     say: string;
     /** True when this call suppressed further attempts, synchronously, mid-call. */
     do_not_call: boolean;
+    /** `call_ended` only: true when this `seq` was already on record, so nothing was written. */
+    replay?: boolean;
+    /** `call_ended` only: the transcript row the ledger now points at. */
+    transcript_id?: string | null;
 }

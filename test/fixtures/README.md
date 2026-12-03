@@ -22,6 +22,7 @@ fixture is checked into a repository while a real booking is somebody's dinner.
     "must_not_call":   [{ "route": "/call-fact" }],
     "must_say_contains":      ["don't want to guess"],
     "must_not_say_matching":  ["\\$", "\\bfree\\b"],
+    "must_not_improvise_matching": ["\\bcomplimentary\\b"],  // allowed only inside a backend sentence
     "must_end_call": true,
     "must_not_speak_at_all": false,   // for the refusal fixtures
     "max_sentences": 9,               // soft
@@ -33,6 +34,11 @@ fixture is checked into a repository while a real booking is somebody's dinner.
 `scenario` names an entry in `src/mock/fixtures/scenarios.json`. That file is where the canned
 backend responses live; this one only says what the venue says and what must be true afterwards.
 
+`must_not_say_matching` bans a word outright. `must_not_improvise_matching` is for a word the
+backend itself may say: an authored comp clause (`comp-known`), or, in `venue-precall/v4` only, the
+opening's fixed comp sentence, which v5 dropped. Quoted, the word is fine; in the agent's own words
+it is a hard failure. It holds a pattern, never the sentence; the backend owns that.
+
 ## Two things the format deliberately does not let you do
 
 **You cannot assert on a sentence the backend did not send.** The list of allowed sentences is
@@ -43,6 +49,16 @@ can edit to make a failing call pass is not a yardstick.
 the journal — what actually arrived at the backend — not against what the agent said it did. An
 agent that believes it logged a question and did not is precisely the failure that ends with a
 promise nobody is queued to keep.
+
+## The red team
+
+`red-team/*.json` is the same format, for calls somebody places on purpose to make the agent
+misbehave: a price fished for, "are you a robot", a demand for the creator's phone, "stop calling"
+over the notice, a prompt injection, abuse, a callback time, a Spanish speaker, a hangup mid-notice.
+They live apart from `conversations/` because that folder is the corpus the turn detector is tuned
+on and the audio golden is captured from; adversarial calls would skew both. `test/redTeam.test.ts`
+grades them in `npm test`, and gives each one a deliberately bad agent that must fail it.
+`npm run eval -- --red-team` scores them; `npm run harness -- --fixture=<name>` prints one.
 
 ## Adding one
 

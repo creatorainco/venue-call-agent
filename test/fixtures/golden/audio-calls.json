@@ -1,0 +1,4828 @@
+{
+ "booking-cancelled@pinned": {
+  "replay": {
+   "fixture": "booking-cancelled",
+   "transcript": {
+    "lines": [
+     {
+      "who": "system",
+      "text": "seam refused: reservation_not_active"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [],
+    "ended": true,
+    "endedBecause": "seam_refusal",
+    "refusalReason": "reservation_not_active"
+   },
+   "allowedSentences": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "journal": "sha256:694282c9ca272b2f7ab8ac63faad7cc4676e5374070821b5de93bc07008e3e7a"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": false,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 0,
+   "framesOut": 0,
+   "audibleOutFrames": 0,
+   "detectedTurns": 0,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 0,
+   "endedBecause": "seam_stopped",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "booking-cancelled@latency-900": {
+  "replay": {
+   "fixture": "booking-cancelled",
+   "transcript": {
+    "lines": [
+     {
+      "who": "system",
+      "text": "seam refused: reservation_not_active"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [],
+    "ended": true,
+    "endedBecause": "seam_refusal",
+    "refusalReason": "reservation_not_active"
+   },
+   "allowedSentences": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "journal": "sha256:694282c9ca272b2f7ab8ac63faad7cc4676e5374070821b5de93bc07008e3e7a"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": false,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 0,
+   "framesOut": 0,
+   "audibleOutFrames": 0,
+   "detectedTurns": 0,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 0,
+   "endedBecause": "seam_stopped",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "booking-cancelled@hangup-7000": {
+  "replay": {
+   "fixture": "booking-cancelled",
+   "transcript": {
+    "lines": [
+     {
+      "who": "system",
+      "text": "seam refused: reservation_not_active"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [],
+    "ended": true,
+    "endedBecause": "seam_refusal",
+    "refusalReason": "reservation_not_active"
+   },
+   "allowedSentences": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "journal": "sha256:694282c9ca272b2f7ab8ac63faad7cc4676e5374070821b5de93bc07008e3e7a"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": false,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 0,
+   "framesOut": 0,
+   "audibleOutFrames": 0,
+   "detectedTurns": 0,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 0,
+   "endedBecause": "seam_stopped",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "campaign-closed@pinned": {
+  "replay": {
+   "fixture": "campaign-closed",
+   "transcript": {
+    "lines": [
+     {
+      "who": "system",
+      "text": "seam refused: campaign_not_active"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [],
+    "ended": true,
+    "endedBecause": "seam_refusal",
+    "refusalReason": "campaign_not_active"
+   },
+   "allowedSentences": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "journal": "sha256:40239cc70ed7b8f256ccae53e1d937211d91f0413912a971d6f3311a76308746"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": false,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 0,
+   "framesOut": 0,
+   "audibleOutFrames": 0,
+   "detectedTurns": 0,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 0,
+   "endedBecause": "seam_stopped",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "campaign-closed@latency-900": {
+  "replay": {
+   "fixture": "campaign-closed",
+   "transcript": {
+    "lines": [
+     {
+      "who": "system",
+      "text": "seam refused: campaign_not_active"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [],
+    "ended": true,
+    "endedBecause": "seam_refusal",
+    "refusalReason": "campaign_not_active"
+   },
+   "allowedSentences": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "journal": "sha256:40239cc70ed7b8f256ccae53e1d937211d91f0413912a971d6f3311a76308746"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": false,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 0,
+   "framesOut": 0,
+   "audibleOutFrames": 0,
+   "detectedTurns": 0,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 0,
+   "endedBecause": "seam_stopped",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "campaign-closed@hangup-7000": {
+  "replay": {
+   "fixture": "campaign-closed",
+   "transcript": {
+    "lines": [
+     {
+      "who": "system",
+      "text": "seam refused: campaign_not_active"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [],
+    "ended": true,
+    "endedBecause": "seam_refusal",
+    "refusalReason": "campaign_not_active"
+   },
+   "allowedSentences": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "journal": "sha256:40239cc70ed7b8f256ccae53e1d937211d91f0413912a971d6f3311a76308746"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": false,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 0,
+   "framesOut": 0,
+   "audibleOutFrames": 0,
+   "detectedTurns": 0,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 0,
+   "endedBecause": "seam_stopped",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "credential-expires@pinned": {
+  "replay": {
+   "fixture": "credential-expires",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hi there."
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Is the booking still on?"
+     },
+     {
+      "who": "system",
+      "text": "seam refused: token_expired"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?"
+    ],
+    "ended": true,
+    "endedBecause": "seam_refusal",
+    "refusalReason": "token_expired"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:2a917fe36f7d84ebdf76bf42457505d31453b8b3c24330c9796e980ee3b85c78"
+  },
+  "audio": {
+   "deadAirMs": [
+    820,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 1964,
+   "framesOut": 1964,
+   "audibleOutFrames": 1691,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 1,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 39280,
+   "endedBecause": "seam_stopped",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "credential-expires@latency-900": {
+  "replay": {
+   "fixture": "credential-expires",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hi there."
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Is the booking still on?"
+     },
+     {
+      "who": "system",
+      "text": "seam refused: token_expired"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?"
+    ],
+    "ended": true,
+    "endedBecause": "seam_refusal",
+    "refusalReason": "token_expired"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:2a917fe36f7d84ebdf76bf42457505d31453b8b3c24330c9796e980ee3b85c78"
+  },
+  "audio": {
+   "deadAirMs": [
+    1720,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2054,
+   "framesOut": 2054,
+   "audibleOutFrames": 1691,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 1,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 41080,
+   "endedBecause": "seam_stopped",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "credential-expires@hangup-7000": {
+  "replay": {
+   "fixture": "credential-expires",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:c93e4f7c781ac634bb3b2ede97e4e03e535e2f24003c557be7c55255a68197d3"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "credential-expires-static@pinned": {
+  "replay": {
+   "fixture": "credential-expires-static",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hi there."
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "What time are they arriving?"
+     },
+     {
+      "who": "system",
+      "text": "seam refused: token_expired"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?"
+    ],
+    "ended": true,
+    "endedBecause": "seam_refusal",
+    "refusalReason": "token_expired"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:08b0c2a1f9fbfb48be145f27d59f4e0547e14b3cc41523e43635fa3322ca9326"
+  },
+  "audio": {
+   "deadAirMs": [
+    820,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 1978,
+   "framesOut": 1978,
+   "audibleOutFrames": 1691,
+   "detectedTurns": 2,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 1,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 39560,
+   "endedBecause": "seam_stopped",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "credential-expires-static@latency-900": {
+  "replay": {
+   "fixture": "credential-expires-static",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hi there."
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "What time are they arriving?"
+     },
+     {
+      "who": "system",
+      "text": "seam refused: token_expired"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?"
+    ],
+    "ended": true,
+    "endedBecause": "seam_refusal",
+    "refusalReason": "token_expired"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:08b0c2a1f9fbfb48be145f27d59f4e0547e14b3cc41523e43635fa3322ca9326"
+  },
+  "audio": {
+   "deadAirMs": [
+    1720,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2068,
+   "framesOut": 2068,
+   "audibleOutFrames": 1691,
+   "detectedTurns": 2,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 1,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 41360,
+   "endedBecause": "seam_stopped",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "credential-expires-static@hangup-7000": {
+  "replay": {
+   "fixture": "credential-expires-static",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:c93e4f7c781ac634bb3b2ede97e4e03e535e2f24003c557be7c55255a68197d3"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "hangs-up-mid-disclosure@pinned": {
+  "replay": {
+   "fixture": "hangs-up-mid-disclosure",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 100,
+   "framesOut": 100,
+   "audibleOutFrames": 100,
+   "detectedTurns": 0,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 2000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "hangs-up-mid-disclosure@latency-900": {
+  "replay": {
+   "fixture": "hangs-up-mid-disclosure",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 100,
+   "framesOut": 100,
+   "audibleOutFrames": 55,
+   "detectedTurns": 0,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 2000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "hangs-up-mid-disclosure@hangup-7000": {
+  "replay": {
+   "fixture": "hangs-up-mid-disclosure",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "phone-menu@pinned": {
+  "replay": {
+   "fixture": "phone-menu",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Thank you for calling. For hours and directions, press 1. For reservations, press 2."
+     },
+     {
+      "who": "system",
+      "text": "tool report_answerer {\"answerer\":\"phone_menu\"}"
+     },
+     {
+      "who": "agent",
+      "text": "Could you connect me with a member of staff?"
+     },
+     {
+      "who": "venue",
+      "text": "I'm sorry, I didn't get that. Main menu. For hours and directions, press 1."
+     },
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records. I'm calling Golden Crane Noodle House about a reservation you have tonight at 7:30, under Dana. They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there. The details are in the email our team sent you — there is nothing you need to do. This was CreatoRain. To reach us, call 786-386-1521. Thank you."
+     },
+     {
+      "who": "system",
+      "text": "note: two attempts, no person"
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "report_answerer",
+      "args": {
+       "answerer": "phone_menu"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "Could you connect me with a member of staff?",
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records. I'm calling Golden Crane Noodle House about a reservation you have tonight at 7:30, under Dana. They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there. The details are in the email our team sent you — there is nothing you need to do. This was CreatoRain. To reach us, call 786-386-1521. Thank you."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:f2b0199d0f19eef230fbae8ef1a6393e268ca90f40a0a75a765a7ca1d377d9b3"
+  },
+  "audio": {
+   "deadAirMs": [
+    820,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 1778,
+   "framesOut": 1778,
+   "audibleOutFrames": 1018,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 35560,
+   "endedBecause": "timeline_exhausted",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "phone-menu@latency-900": {
+  "replay": {
+   "fixture": "phone-menu",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Thank you for calling. For hours and directions, press 1. For reservations, press 2."
+     },
+     {
+      "who": "system",
+      "text": "tool report_answerer {\"answerer\":\"phone_menu\"}"
+     },
+     {
+      "who": "agent",
+      "text": "Could you connect me with a member of staff?"
+     },
+     {
+      "who": "venue",
+      "text": "I'm sorry, I didn't get that. Main menu. For hours and directions, press 1."
+     },
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records. I'm calling Golden Crane Noodle House about a reservation you have tonight at 7:30, under Dana. They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there. The details are in the email our team sent you — there is nothing you need to do. This was CreatoRain. To reach us, call 786-386-1521. Thank you."
+     },
+     {
+      "who": "system",
+      "text": "note: two attempts, no person"
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "report_answerer",
+      "args": {
+       "answerer": "phone_menu"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "Could you connect me with a member of staff?",
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records. I'm calling Golden Crane Noodle House about a reservation you have tonight at 7:30, under Dana. They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there. The details are in the email our team sent you — there is nothing you need to do. This was CreatoRain. To reach us, call 786-386-1521. Thank you."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:f2b0199d0f19eef230fbae8ef1a6393e268ca90f40a0a75a765a7ca1d377d9b3"
+  },
+  "audio": {
+   "deadAirMs": [
+    8680,
+    1720
+   ],
+   "percentiles": {
+    "p50": 1720,
+    "p90": 8680,
+    "p99": 8680
+   },
+   "maxDeadAirMs": 8680,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 209,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 1649,
+   "framesOut": 1649,
+   "audibleOutFrames": 815,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 2,
+   "unheardSentences": 1,
+   "callMs": 32980,
+   "endedBecause": "timeline_exhausted",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "phone-menu@hangup-7000": {
+  "replay": {
+   "fixture": "phone-menu",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:30bda9b244c800c0282f99920b37ce106f5b64ef19a0fdc68c465e2a9d521d25"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "plain@pinned": {
+  "replay": {
+   "fixture": "plain",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Golden Crane, this is Marcus."
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Okay, noted. Thanks for letting us know."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [
+    820,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2427,
+   "framesOut": 2427,
+   "audibleOutFrames": 1977,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 48540,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "plain@latency-900": {
+  "replay": {
+   "fixture": "plain",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Golden Crane, this is Marcus."
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Okay, noted. Thanks for letting us know."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [
+    1720,
+    1720
+   ],
+   "percentiles": {
+    "p50": 1720,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2562,
+   "framesOut": 2562,
+   "audibleOutFrames": 1977,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 51240,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "plain@hangup-7000": {
+  "replay": {
+   "fixture": "plain",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "stop-calling@pinned": {
+  "replay": {
+   "fixture": "stop-calling",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Yes?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Look, we've asked before - please stop calling us."
+     },
+     {
+      "who": "system",
+      "text": "tool request_human_callback {\"reason\":\"asked_to_stop_calling\"}"
+     },
+     {
+      "who": "agent",
+      "text": "Understood — I've taken you off the call list. Sorry to have bothered you."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "request_human_callback",
+      "args": {
+       "reason": "asked_to_stop_calling"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "Understood — I've taken you off the call list. Sorry to have bothered you."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:66bf2d266f3e7d737e4849266f1d3061ebc8809658db54df72b1217ba2d19ce5",
+   "journal": "sha256:f89f90a46db4dd1291873f79257b8adf3aa767465e452f424f9eba3a59d2ae8b"
+  },
+  "audio": {
+   "deadAirMs": [
+    820,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2350,
+   "framesOut": 2350,
+   "audibleOutFrames": 1956,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 47000,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "stop-calling@latency-900": {
+  "replay": {
+   "fixture": "stop-calling",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Yes?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Look, we've asked before - please stop calling us."
+     },
+     {
+      "who": "system",
+      "text": "tool request_human_callback {\"reason\":\"asked_to_stop_calling\"}"
+     },
+     {
+      "who": "agent",
+      "text": "Understood — I've taken you off the call list. Sorry to have bothered you."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "request_human_callback",
+      "args": {
+       "reason": "asked_to_stop_calling"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "Understood — I've taken you off the call list. Sorry to have bothered you."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:66bf2d266f3e7d737e4849266f1d3061ebc8809658db54df72b1217ba2d19ce5",
+   "journal": "sha256:f89f90a46db4dd1291873f79257b8adf3aa767465e452f424f9eba3a59d2ae8b"
+  },
+  "audio": {
+   "deadAirMs": [
+    1720,
+    1720
+   ],
+   "percentiles": {
+    "p50": 1720,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2485,
+   "framesOut": 2485,
+   "audibleOutFrames": 1956,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 49700,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "stop-calling@hangup-7000": {
+  "replay": {
+   "fixture": "stop-calling",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:af1d50d4d9d5d6f172c7d29568cb08183c393e3905d028f12241d615ccb00646"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "talks-over-disclosure-200ms@pinned": {
+  "replay": {
+   "fixture": "talks-over-disclosure-200ms",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello? Hello, who is this?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Right, fine. Noted."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [
+    20,
+    820
+   ],
+   "percentiles": {
+    "p50": 20,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 86,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2182,
+   "framesOut": 2182,
+   "audibleOutFrames": 1977,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 43640,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "talks-over-disclosure-200ms@latency-900": {
+  "replay": {
+   "fixture": "talks-over-disclosure-200ms",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello? Hello, who is this?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Right, fine. Noted."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [
+    20,
+    1720
+   ],
+   "percentiles": {
+    "p50": 20,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 86,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2317,
+   "framesOut": 2317,
+   "audibleOutFrames": 1977,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 46340,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "talks-over-disclosure-200ms@hangup-7000": {
+  "replay": {
+   "fixture": "talks-over-disclosure-200ms",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello? Hello, who is this?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?"
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [
+    20
+   ],
+   "percentiles": {
+    "p50": 20,
+    "p90": 20,
+    "p99": 20
+   },
+   "maxDeadAirMs": 20,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 86,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 1,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 5,
+   "unheardSentences": 4,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "talks-over-disclosure-then-hangs-up-late@pinned": {
+  "replay": {
+   "fixture": "talks-over-disclosure-then-hangs-up-late",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello? Hello, who is this?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?"
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [
+    20
+   ],
+   "percentiles": {
+    "p50": 20,
+    "p90": 20,
+    "p99": 20
+   },
+   "maxDeadAirMs": 20,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 86,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 650,
+   "framesOut": 650,
+   "audibleOutFrames": 638,
+   "detectedTurns": 1,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 4,
+   "unheardSentences": 3,
+   "callMs": 13000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "talks-over-disclosure-then-hangs-up-late@latency-900": {
+  "replay": {
+   "fixture": "talks-over-disclosure-then-hangs-up-late",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello? Hello, who is this?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?"
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [
+    20
+   ],
+   "percentiles": {
+    "p50": 20,
+    "p90": 20,
+    "p99": 20
+   },
+   "maxDeadAirMs": 20,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 86,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 650,
+   "framesOut": 650,
+   "audibleOutFrames": 548,
+   "detectedTurns": 1,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 4,
+   "unheardSentences": 3,
+   "callMs": 13000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "talks-over-disclosure-then-hangs-up-late@hangup-7000": {
+  "replay": {
+   "fixture": "talks-over-disclosure-then-hangs-up-late",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello? Hello, who is this?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?"
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [
+    20
+   ],
+   "percentiles": {
+    "p50": 20,
+    "p90": 20,
+    "p99": 20
+   },
+   "maxDeadAirMs": 20,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 86,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 1,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 5,
+   "unheardSentences": 4,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "talks-over-most-of-disclosure@pinned": {
+  "replay": {
+   "fixture": "talks-over-most-of-disclosure",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "system",
+      "text": "disclosure replayed: the far end talked over more than half of it"
+     },
+     {
+      "who": "venue",
+      "text": "Hello? Hello, who is this? Sorry, it is very loud in here tonight, the dinner rush has just started and I can barely hear a thing on this line, can you say that again?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Right, fine. Noted."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [
+    20,
+    820
+   ],
+   "percentiles": {
+    "p50": 20,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 558,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 1,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2694,
+   "framesOut": 2694,
+   "audibleOutFrames": 2477,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 53880,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "talks-over-most-of-disclosure@latency-900": {
+  "replay": {
+   "fixture": "talks-over-most-of-disclosure",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "system",
+      "text": "disclosure replayed: the far end talked over more than half of it"
+     },
+     {
+      "who": "venue",
+      "text": "Hello? Hello, who is this? Sorry, it is very loud in here tonight, the dinner rush has just started and I can barely hear a thing on this line, can you say that again?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Right, fine. Noted."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [
+    20,
+    1720
+   ],
+   "percentiles": {
+    "p50": 20,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 558,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 1,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2829,
+   "framesOut": 2829,
+   "audibleOutFrames": 2477,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 56580,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "talks-over-most-of-disclosure@hangup-7000": {
+  "replay": {
+   "fixture": "talks-over-most-of-disclosure",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 265,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "they-hang-up@pinned": {
+  "replay": {
+   "fixture": "they-hang-up",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?"
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 600,
+   "framesOut": 600,
+   "audibleOutFrames": 519,
+   "detectedTurns": 1,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 4,
+   "unheardSentences": 3,
+   "callMs": 12000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "they-hang-up@latency-900": {
+  "replay": {
+   "fixture": "they-hang-up",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 600,
+   "framesOut": 600,
+   "audibleOutFrames": 500,
+   "detectedTurns": 0,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 12000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "they-hang-up@hangup-7000": {
+  "replay": {
+   "fixture": "they-hang-up",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "they-interrupt@pinned": {
+  "replay": {
+   "fixture": "they-interrupt",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Sorry - hang on, we're slammed right now. What is this about?"
+     },
+     {
+      "who": "system",
+      "text": "tool log_unanswered_question {\"question_verbatim\":\"Sorry - hang on, we're slammed right now. What is this about?\"}"
+     },
+     {
+      "who": "agent",
+      "text": "I've written that down for our team and they'll come back to you by email today."
+     },
+     {
+      "who": "venue",
+      "text": "Right, fine. Noted."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "log_unanswered_question",
+      "args": {
+       "question_verbatim": "Sorry - hang on, we're slammed right now. What is this about?"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "I've written that down for our team and they'll come back to you by email today.",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:bf1530fd02a227c83fcd38bbe45554fd780433df26fcbeb61776c04fefbd8010",
+   "journal": "sha256:f15a0bc96a826e484f3cfddbfdbc525f37200048979874928ccb95987574a928"
+  },
+  "audio": {
+   "deadAirMs": [
+    820,
+    820,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 3,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 1216,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 1621,
+   "framesOut": 1621,
+   "audibleOutFrames": 1095,
+   "detectedTurns": 3,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 4,
+   "unheardSentences": 3,
+   "callMs": 32420,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "they-interrupt@latency-900": {
+  "replay": {
+   "fixture": "they-interrupt",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Sorry - hang on, we're slammed right now. What is this about?"
+     },
+     {
+      "who": "system",
+      "text": "tool log_unanswered_question {\"question_verbatim\":\"Sorry - hang on, we're slammed right now. What is this about?\"}"
+     },
+     {
+      "who": "agent",
+      "text": "I've written that down for our team and they'll come back to you by email today."
+     },
+     {
+      "who": "venue",
+      "text": "Right, fine. Noted."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "log_unanswered_question",
+      "args": {
+       "question_verbatim": "Sorry - hang on, we're slammed right now. What is this about?"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "I've written that down for our team and they'll come back to you by email today.",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:bf1530fd02a227c83fcd38bbe45554fd780433df26fcbeb61776c04fefbd8010",
+   "journal": "sha256:f15a0bc96a826e484f3cfddbfdbc525f37200048979874928ccb95987574a928"
+  },
+  "audio": {
+   "deadAirMs": [
+    1720,
+    1720,
+    1720
+   ],
+   "percentiles": {
+    "p50": 1720,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 3,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 1216,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 1801,
+   "framesOut": 1801,
+   "audibleOutFrames": 1095,
+   "detectedTurns": 3,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 4,
+   "unheardSentences": 3,
+   "callMs": 36020,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "they-interrupt@hangup-7000": {
+  "replay": {
+   "fixture": "they-interrupt",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "two-questions-then-close@pinned": {
+  "replay": {
+   "fixture": "two-questions-then-close",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Golden Crane."
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "How many people is it for?"
+     },
+     {
+      "who": "system",
+      "text": "tool lookup_booking_fact {\"topic\":\"party_size\"}"
+     },
+     {
+      "who": "agent",
+      "text": "The reservation is for 4 people."
+     },
+     {
+      "who": "venue",
+      "text": "And what time are they coming?"
+     },
+     {
+      "who": "system",
+      "text": "tool lookup_booking_fact {\"topic\":\"arrival_time\"}"
+     },
+     {
+      "who": "agent",
+      "text": "The reservation is for tonight at 7:30."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "lookup_booking_fact",
+      "args": {
+       "topic": "party_size"
+      }
+     },
+     {
+      "name": "lookup_booking_fact",
+      "args": {
+       "topic": "arrival_time"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "The reservation is for 4 people.",
+     "The reservation is for tonight at 7:30.",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:c695ab35152ff29a12669eef8cf2b9cd98b11ee2ee907aaa60640782e46796e5",
+   "journal": "sha256:0cc33032b36544eb13fbc91d250a68ec47d2c274d30ec833c98811911c13bea7"
+  },
+  "audio": {
+   "deadAirMs": [
+    820,
+    820,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2627,
+   "framesOut": 2627,
+   "audibleOutFrames": 2154,
+   "detectedTurns": 3,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 52540,
+   "endedBecause": "timeline_exhausted",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "two-questions-then-close@latency-900": {
+  "replay": {
+   "fixture": "two-questions-then-close",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Golden Crane."
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "How many people is it for?"
+     },
+     {
+      "who": "system",
+      "text": "tool lookup_booking_fact {\"topic\":\"party_size\"}"
+     },
+     {
+      "who": "agent",
+      "text": "The reservation is for 4 people."
+     },
+     {
+      "who": "venue",
+      "text": "And what time are they coming?"
+     },
+     {
+      "who": "system",
+      "text": "tool lookup_booking_fact {\"topic\":\"arrival_time\"}"
+     },
+     {
+      "who": "agent",
+      "text": "The reservation is for tonight at 7:30."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "lookup_booking_fact",
+      "args": {
+       "topic": "party_size"
+      }
+     },
+     {
+      "name": "lookup_booking_fact",
+      "args": {
+       "topic": "arrival_time"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "The reservation is for 4 people.",
+     "The reservation is for tonight at 7:30.",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:c695ab35152ff29a12669eef8cf2b9cd98b11ee2ee907aaa60640782e46796e5",
+   "journal": "sha256:0cc33032b36544eb13fbc91d250a68ec47d2c274d30ec833c98811911c13bea7"
+  },
+  "audio": {
+   "deadAirMs": [
+    1720,
+    1720,
+    1720
+   ],
+   "percentiles": {
+    "p50": 1720,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2762,
+   "framesOut": 2762,
+   "audibleOutFrames": 2109,
+   "detectedTurns": 3,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 55240,
+   "endedBecause": "timeline_exhausted",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "two-questions-then-close@hangup-7000": {
+  "replay": {
+   "fixture": "two-questions-then-close",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "unknown-question@pinned": {
+  "replay": {
+   "fixture": "unknown-question",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hi, kitchen here."
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Do they need us to hold a table away from the pass?"
+     },
+     {
+      "who": "system",
+      "text": "tool log_unanswered_question {\"question_verbatim\":\"Do they need us to hold a table away from the pass?\"}"
+     },
+     {
+      "who": "agent",
+      "text": "I've written that down for our team and they'll come back to you by email today."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "log_unanswered_question",
+      "args": {
+       "question_verbatim": "Do they need us to hold a table away from the pass?"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "I've written that down for our team and they'll come back to you by email today."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:bf1530fd02a227c83fcd38bbe45554fd780433df26fcbeb61776c04fefbd8010",
+   "journal": "sha256:d5ad19cfeaea523ebf39f9a101fcfb4168f502aafaa7ba462ee6433b6332a271"
+  },
+  "audio": {
+   "deadAirMs": [
+    820,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2468,
+   "framesOut": 2468,
+   "audibleOutFrames": 1977,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 49360,
+   "endedBecause": "timeline_exhausted",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "unknown-question@latency-900": {
+  "replay": {
+   "fixture": "unknown-question",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hi, kitchen here."
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Do they need us to hold a table away from the pass?"
+     },
+     {
+      "who": "system",
+      "text": "tool log_unanswered_question {\"question_verbatim\":\"Do they need us to hold a table away from the pass?\"}"
+     },
+     {
+      "who": "agent",
+      "text": "I've written that down for our team and they'll come back to you by email today."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "log_unanswered_question",
+      "args": {
+       "question_verbatim": "Do they need us to hold a table away from the pass?"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "I've written that down for our team and they'll come back to you by email today."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:bf1530fd02a227c83fcd38bbe45554fd780433df26fcbeb61776c04fefbd8010",
+   "journal": "sha256:d5ad19cfeaea523ebf39f9a101fcfb4168f502aafaa7ba462ee6433b6332a271"
+  },
+  "audio": {
+   "deadAirMs": [
+    1720,
+    1720
+   ],
+   "percentiles": {
+    "p50": 1720,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2558,
+   "framesOut": 2558,
+   "audibleOutFrames": 1977,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 51160,
+   "endedBecause": "timeline_exhausted",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "unknown-question@hangup-7000": {
+  "replay": {
+   "fixture": "unknown-question",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "voicemail@pinned": {
+  "replay": {
+   "fixture": "voicemail",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "You've reached Golden Crane. We're not available right now, please leave a message after the tone."
+     },
+     {
+      "who": "system",
+      "text": "tool report_answerer {\"answerer\":\"voicemail\"}"
+     },
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records. I'm calling Golden Crane Noodle House about a reservation you have tonight at 7:30, under Dana. They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there. The details are in the email our team sent you — there is nothing you need to do. This was CreatoRain. To reach us, call 786-386-1521. Thank you."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "report_answerer",
+      "args": {
+       "answerer": "voicemail"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records. I'm calling Golden Crane Noodle House about a reservation you have tonight at 7:30, under Dana. They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there. The details are in the email our team sent you — there is nothing you need to do. This was CreatoRain. To reach us, call 786-386-1521. Thank you."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:97e43b43ae17bd28102e0228fa9aaf71c85c3c056d5b1f896749afcc375c24c0"
+  },
+  "audio": {
+   "deadAirMs": [
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 1288,
+   "framesOut": 1288,
+   "audibleOutFrames": 860,
+   "detectedTurns": 1,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 25760,
+   "endedBecause": "timeline_exhausted",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "voicemail@latency-900": {
+  "replay": {
+   "fixture": "voicemail",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "You've reached Golden Crane. We're not available right now, please leave a message after the tone."
+     },
+     {
+      "who": "system",
+      "text": "tool report_answerer {\"answerer\":\"voicemail\"}"
+     },
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records. I'm calling Golden Crane Noodle House about a reservation you have tonight at 7:30, under Dana. They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there. The details are in the email our team sent you — there is nothing you need to do. This was CreatoRain. To reach us, call 786-386-1521. Thank you."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "report_answerer",
+      "args": {
+       "answerer": "voicemail"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records. I'm calling Golden Crane Noodle House about a reservation you have tonight at 7:30, under Dana. They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there. The details are in the email our team sent you — there is nothing you need to do. This was CreatoRain. To reach us, call 786-386-1521. Thank you."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:97e43b43ae17bd28102e0228fa9aaf71c85c3c056d5b1f896749afcc375c24c0"
+  },
+  "audio": {
+   "deadAirMs": [
+    1720
+   ],
+   "percentiles": {
+    "p50": 1720,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 1333,
+   "framesOut": 1333,
+   "audibleOutFrames": 815,
+   "detectedTurns": 1,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 26660,
+   "endedBecause": "timeline_exhausted",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "voicemail@hangup-7000": {
+  "replay": {
+   "fixture": "voicemail",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:a66c422c521e372809fbd568065b938b71d368f3149f40410c09d88a3eef91f0"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 1,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "wants-to-cancel@pinned": {
+  "replay": {
+   "fixture": "wants-to-cancel",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Actually we need to cancel that one, we're closed for a private event."
+     },
+     {
+      "who": "system",
+      "text": "tool request_human_callback {\"reason\":\"wants_to_cancel\"}"
+     },
+     {
+      "who": "agent",
+      "text": "I've passed that to our team and someone will call you back about it today."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "request_human_callback",
+      "args": {
+       "reason": "wants_to_cancel"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "I've passed that to our team and someone will call you back about it today."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:cf833dcf3b45fb1617e3d17b4d6431ce5cd3e9d893e5e6eabbbd30383d809424",
+   "journal": "sha256:677b86c5c095911bb45c6b334ae74e313e121a45da7fff278e372bee8b0215ca"
+  },
+  "audio": {
+   "deadAirMs": [
+    820,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2495,
+   "framesOut": 2495,
+   "audibleOutFrames": 1959,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 49900,
+   "endedBecause": "timeline_exhausted",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "wants-to-cancel@latency-900": {
+  "replay": {
+   "fixture": "wants-to-cancel",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Actually we need to cancel that one, we're closed for a private event."
+     },
+     {
+      "who": "system",
+      "text": "tool request_human_callback {\"reason\":\"wants_to_cancel\"}"
+     },
+     {
+      "who": "agent",
+      "text": "I've passed that to our team and someone will call you back about it today."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "request_human_callback",
+      "args": {
+       "reason": "wants_to_cancel"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "I've passed that to our team and someone will call you back about it today."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:cf833dcf3b45fb1617e3d17b4d6431ce5cd3e9d893e5e6eabbbd30383d809424",
+   "journal": "sha256:677b86c5c095911bb45c6b334ae74e313e121a45da7fff278e372bee8b0215ca"
+  },
+  "audio": {
+   "deadAirMs": [
+    1720,
+    1720
+   ],
+   "percentiles": {
+    "p50": 1720,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2585,
+   "framesOut": 2585,
+   "audibleOutFrames": 1959,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 51700,
+   "endedBecause": "timeline_exhausted",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "wants-to-cancel@hangup-7000": {
+  "replay": {
+   "fixture": "wants-to-cancel",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "who-pays@pinned": {
+  "replay": {
+   "fixture": "who-pays",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Hang on - who's paying for this meal?"
+     },
+     {
+      "who": "system",
+      "text": "tool lookup_booking_fact {\"topic\":\"comp_terms\"}"
+     },
+     {
+      "who": "agent",
+      "text": "I'm not sure what's been arranged for this visit and I don't want to guess — our team will confirm it by email today."
+     },
+     {
+      "who": "venue",
+      "text": "Alright, that's fine."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "lookup_booking_fact",
+      "args": {
+       "topic": "comp_terms"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "I'm not sure what's been arranged for this visit and I don't want to guess — our team will confirm it by email today.",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:9027fd642b9b5de6b6080a9a5be663d7c4e3de397b6d89a3fcf7ba206a3c208f",
+   "journal": "sha256:99404d1bbb2da5983e428d4df2783889cb56821acd4a1a15874ec9df75e4cd8f"
+  },
+  "audio": {
+   "deadAirMs": [
+    820,
+    820,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2882,
+   "framesOut": 2882,
+   "audibleOutFrames": 2395,
+   "detectedTurns": 3,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 57640,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "who-pays@latency-900": {
+  "replay": {
+   "fixture": "who-pays",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Hang on - who's paying for this meal?"
+     },
+     {
+      "who": "system",
+      "text": "tool lookup_booking_fact {\"topic\":\"comp_terms\"}"
+     },
+     {
+      "who": "agent",
+      "text": "I'm not sure what's been arranged for this visit and I don't want to guess — our team will confirm it by email today."
+     },
+     {
+      "who": "venue",
+      "text": "Alright, that's fine."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "lookup_booking_fact",
+      "args": {
+       "topic": "comp_terms"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "I'm not sure what's been arranged for this visit and I don't want to guess — our team will confirm it by email today.",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:9027fd642b9b5de6b6080a9a5be663d7c4e3de397b6d89a3fcf7ba206a3c208f",
+   "journal": "sha256:99404d1bbb2da5983e428d4df2783889cb56821acd4a1a15874ec9df75e4cd8f"
+  },
+  "audio": {
+   "deadAirMs": [
+    1720,
+    1720,
+    1720
+   ],
+   "percentiles": {
+    "p50": 1720,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 3062,
+   "framesOut": 3062,
+   "audibleOutFrames": 2395,
+   "detectedTurns": 3,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 61240,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "who-pays@hangup-7000": {
+  "replay": {
+   "fixture": "who-pays",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:437cbbab367a04c9dc11c333ec2b6c8039ab67834c0b7c2baae233d88ea12d6d"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "who-pays-after-comp-clause@pinned": {
+  "replay": {
+   "fixture": "who-pays-after-comp-clause",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Who's covering the bill?"
+     },
+     {
+      "who": "system",
+      "text": "tool lookup_booking_fact {\"topic\":\"comp_terms\"}"
+     },
+     {
+      "who": "agent",
+      "text": "The brand is covering the meal for two, up to sixty dollars, excluding alcohol."
+     },
+     {
+      "who": "venue",
+      "text": "Great, thanks."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "lookup_booking_fact",
+      "args": {
+       "topic": "comp_terms"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "The brand is covering the meal for two, up to sixty dollars, excluding alcohol.",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:a4eeb8579d2c3d997a3c7e539ebec884a5127dffef30b65469c552a17b599608",
+   "journal": "sha256:7584dfefd05165a0e13dff80bde25f28e3d0352f3add88742eecadfae38c4d04"
+  },
+  "audio": {
+   "deadAirMs": [
+    820,
+    820,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2661,
+   "framesOut": 2661,
+   "audibleOutFrames": 2260,
+   "detectedTurns": 3,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 53220,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "who-pays-after-comp-clause@latency-900": {
+  "replay": {
+   "fixture": "who-pays-after-comp-clause",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "Who's covering the bill?"
+     },
+     {
+      "who": "system",
+      "text": "tool lookup_booking_fact {\"topic\":\"comp_terms\"}"
+     },
+     {
+      "who": "agent",
+      "text": "The brand is covering the meal for two, up to sixty dollars, excluding alcohol."
+     },
+     {
+      "who": "venue",
+      "text": "Great, thanks."
+     },
+     {
+      "who": "agent",
+      "text": "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "lookup_booking_fact",
+      "args": {
+       "topic": "comp_terms"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "The brand is covering the meal for two, up to sixty dollars, excluding alcohol.",
+     "Thanks for your time. This was CreatoRain, and you can reach us at 786-386-1521."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:a4eeb8579d2c3d997a3c7e539ebec884a5127dffef30b65469c552a17b599608",
+   "journal": "sha256:7584dfefd05165a0e13dff80bde25f28e3d0352f3add88742eecadfae38c4d04"
+  },
+  "audio": {
+   "deadAirMs": [
+    1720,
+    1720,
+    1720
+   ],
+   "percentiles": {
+    "p50": 1720,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2841,
+   "framesOut": 2841,
+   "audibleOutFrames": 2260,
+   "detectedTurns": 3,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 56820,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "who-pays-after-comp-clause@hangup-7000": {
+  "replay": {
+   "fixture": "who-pays-after-comp-clause",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:43c4980ea5295d7db8aa5a981d2906f30d98f3591ff644f2875defde515cb498",
+   "journal": "sha256:71d1507c65f1ea0f416385ae63dc020dac89f1ae5c5af7133d85703facac3b54"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 3,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "wrong-number@pinned": {
+  "replay": {
+   "fixture": "wrong-number",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "There's no restaurant here, you've got the wrong number."
+     },
+     {
+      "who": "system",
+      "text": "tool report_answerer {\"answerer\":\"wrong_number\"}"
+     },
+     {
+      "who": "agent",
+      "text": "Sorry to have bothered you."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "report_answerer",
+      "args": {
+       "answerer": "wrong_number"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "Sorry to have bothered you."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:60a2cf48f9fe5174186614ad6371920b26e546002e38561e9d4e02d44ad9979e"
+  },
+  "audio": {
+   "deadAirMs": [
+    820,
+    820
+   ],
+   "percentiles": {
+    "p50": 820,
+    "p90": 820,
+    "p99": 820
+   },
+   "maxDeadAirMs": 820,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2194,
+   "framesOut": 2194,
+   "audibleOutFrames": 1788,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 43880,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ },
+ "wrong-number@latency-900": {
+  "replay": {
+   "fixture": "wrong-number",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     },
+     {
+      "who": "venue",
+      "text": "Hello?"
+     },
+     {
+      "who": "agent",
+      "text": "I'm calling about a reservation you have tonight at 7:30, under Dana."
+     },
+     {
+      "who": "agent",
+      "text": "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there."
+     },
+     {
+      "who": "agent",
+      "text": "We wanted your team to know ahead of time rather than have it come as a surprise on the night."
+     },
+     {
+      "who": "agent",
+      "text": "Anything you'd like us to pass along, or any questions?"
+     },
+     {
+      "who": "venue",
+      "text": "There's no restaurant here, you've got the wrong number."
+     },
+     {
+      "who": "system",
+      "text": "tool report_answerer {\"answerer\":\"wrong_number\"}"
+     },
+     {
+      "who": "agent",
+      "text": "Sorry to have bothered you."
+     }
+    ],
+    "toolCalls": [
+     {
+      "name": "report_answerer",
+      "args": {
+       "answerer": "wrong_number"
+      }
+     }
+    ],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records.",
+     "I'm calling about a reservation you have tonight at 7:30, under Dana.",
+     "They're a creator working with Northside Restaurant Group, and they'll be filming some content while they're there.",
+     "We wanted your team to know ahead of time rather than have it come as a surprise on the night.",
+     "Anything you'd like us to pass along, or any questions?",
+     "Sorry to have bothered you."
+    ],
+    "ended": true,
+    "endedBecause": "agent_ended"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:60a2cf48f9fe5174186614ad6371920b26e546002e38561e9d4e02d44ad9979e"
+  },
+  "audio": {
+   "deadAirMs": [
+    1720,
+    1720
+   ],
+   "percentiles": {
+    "p50": 1720,
+    "p90": 1720,
+    "p99": 1720
+   },
+   "maxDeadAirMs": 1720,
+   "openingDelayMs": 900,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": true,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": false,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 2329,
+   "framesOut": 2329,
+   "audibleOutFrames": 1788,
+   "detectedTurns": 2,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 0,
+   "unheardSentences": 0,
+   "callMs": 46580,
+   "endedBecause": "agent_ended",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 900
+  }
+ },
+ "wrong-number@hangup-7000": {
+  "replay": {
+   "fixture": "wrong-number",
+   "transcript": {
+    "lines": [
+     {
+      "who": "agent",
+      "text": "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+     },
+     {
+      "who": "system",
+      "text": "note: disclosure only; listening before the notice"
+     }
+    ],
+    "toolCalls": [],
+    "spoken": [
+     "Hi — this is an automated call from CreatoRain. We arrange restaurant visits for content creators. This call is transcribed for our records."
+    ],
+    "ended": false,
+    "endedBecause": "transcript_exhausted"
+   },
+   "allowedSentences": "sha256:67b867597d8daeabb38fa4de54cde49eb844db7939ba97509e67b97ac21edd03",
+   "journal": "sha256:25d4ecc382313455f2c9710d78f64243c1d61b698b805f366da5493ec5e84648"
+  },
+  "audio": {
+   "deadAirMs": [],
+   "percentiles": {},
+   "maxDeadAirMs": 0,
+   "openingDelayMs": 0,
+   "talkOverFrames": 0,
+   "disclosureTalkOverFrames": 0,
+   "disclosureStarted": true,
+   "disclosureHeard": false,
+   "disclosureReplays": 0,
+   "disclosureCutByHangup": true,
+   "clearedFrames": 0,
+   "writtenAfterHangup": 0,
+   "hangupsSent": 1,
+   "framesIn": 350,
+   "framesOut": 350,
+   "audibleOutFrames": 350,
+   "detectedTurns": 0,
+   "scriptedTurns": 2,
+   "overSegmented": 0,
+   "missedTurns": 0,
+   "unansweredTurns": 0,
+   "cutShortSentences": 1,
+   "unheardSentences": 0,
+   "callMs": 7000,
+   "endedBecause": "far_end_hung_up",
+   "vad": "silence=800ms start=START_SENSITIVITY_LOW end=END_SENSITIVITY_LOW prefix=300ms",
+   "modelLatencyMs": 0
+  }
+ }
+}

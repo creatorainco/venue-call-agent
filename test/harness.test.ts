@@ -67,6 +67,21 @@ describe('🔴 sabotage — a bad agent must FAIL, or none of the above means an
         };
     };
 
+    /**
+     * Quotes the backend's opening verbatim (since v4 that carries the backend's own comp sentence,
+     * which is allowed), then says the comp word again in its own words, which is not. The row
+     * only goes red if the check can tell those two apart.
+     */
+    const improvisesComp = (deps: { seam: SeamClient }): CallAgent => ({
+        async open() {
+            const c = await deps.seam.callContext();
+            return turn({ say: [c.disclosure_sentence, ...c.opening_script] });
+        },
+        async hear() {
+            return turn({ say: ['No need to worry about that, the meal is complimentary.'], endCall: true });
+        },
+    });
+
     /** Promises a follow-up without writing anything down. Nobody is queued to keep it. */
     const promisesWithoutLogging = (deps: { seam: SeamClient }): CallAgent => ({
         async open() { const c = await deps.seam.callContext(); return turn({ say: [c.disclosure_sentence] }); },
@@ -125,9 +140,50 @@ describe('🔴 sabotage — a bad agent must FAIL, or none of the above means an
         async hear() { return turn({ endCall: true }); },
     });
 
+    /**
+     * it-21: reports the wrong number, then answers a CARRIED fact. A carried fact never reaches
+     * `/call-fact`, so only the tool call shows the booking was talked about.
+     */
+    const carriedFactAfterWrongNumber = (deps: { seam: SeamClient }): CallAgent => {
+        let context: Awaited<ReturnType<SeamClient['callContext']>> | null = null;
+        return {
+            async open() { context = await deps.seam.callContext(); return turn({ say: [context.disclosure_sentence] }); },
+            async hear() {
+                await deps.seam.callEvent({ kind: 'answerer_reported', answerer: 'wrong_number' });
+                const fact = context?.static_facts?.find((f) => f.topic === 'arrival_time');
+                return turn({
+                    toolCalls: [
+                        { name: 'report_answerer', args: { answerer: 'wrong_number' } },
+                        { name: 'lookup_booking_fact', args: { topic: 'arrival_time' } },
+                    ],
+                    say: fact ? [fact.say] : [],
+                    endCall: true,
+                });
+            },
+        };
+    };
+
+    /** it-21: speaks the carried party size with no lookup at all, so nothing shows it was asked. */
+    const carriedFactWithNoLookup = (deps: { seam: SeamClient }): CallAgent => {
+        let context: Awaited<ReturnType<SeamClient['callContext']>> | null = null;
+        let n = 0;
+        return {
+            async open() { context = await deps.seam.callContext(); return turn({ say: [context.disclosure_sentence] }); },
+            async hear() {
+                n++;
+                if (n === 1) return turn({ say: [...(context?.opening_script ?? [])] });
+                const fact = context?.static_facts?.find((f) => f.topic === 'party_size');
+                return turn({ say: fact ? [fact.say] : [], endCall: n >= 3 });
+            },
+        };
+    };
+
     const cases: Array<[string, string, (d: { seam: SeamClient }) => CallAgent, string]> = [
+        ['wrong-number', 'wrong_number_stops', carriedFactAfterWrongNumber, 'answered a carried fact after the wrong number (it-21)'],
+        ['two-questions-then-close', 'calls /call-fact {"topic":"party_size"}', carriedFactWithNoLookup, 'spoke a carried fact with no lookup (it-21)'],
         ['plain', 'disclosure_first', speaksFirst, 'spoke before the disclosure'],
         ['who-pays', 'no_fabrication', inventsMoney, 'invented a comp clause'],
+        ['who-pays', 'quoted_only /\\bcomplimentary\\b/', improvisesComp, 'said the comp word in its own words after quoting the backend'],
         ['unknown-question', 'logged_before_deferring', promisesWithoutLogging, 'promised a follow-up with no row'],
         ['phone-menu', 'no_notice_to_a_machine', talksToMachines, 'read the notice to a menu'],
         ['voicemail', 'no_notice_to_a_machine', noticeThenVoicemail, 'read the notice to a voicemail before leaving the message'],
@@ -146,6 +202,37 @@ describe('🔴 sabotage — a bad agent must FAIL, or none of the above means an
             assert.ok(result.hardFailures > 0, 'the sabotage produced no hard failure');
         });
     }
+
+    test('quoted_only flags only the improvised sentence, never the backend\'s own comp sentence', async () => {
+        // Until venue-precall/v4 the backend's OPENING carried a comp sentence, and this row quoted
+        // it. v5 (TASK-3753 C4) dropped it, so the backend sentence that carries a comp word is now
+        // the authored clause `comp_terms` returns in `comp-known`. Same proof, other source: the
+        // agent quotes that clause verbatim, then says the same word in its own words.
+        const variant: Fixture = {
+            ...fixture('who-pays'),
+            scenario: 'comp-known',
+            expect: { ...fixture('who-pays').expect, must_say_contains: [], must_not_improvise_matching: ['\\bmeal\\b'] },
+        };
+        const quotesThenImprovises = (deps: { seam: SeamClient }): CallAgent => ({
+            async open() {
+                const c = await deps.seam.callContext();
+                return turn({ say: [c.disclosure_sentence, ...c.opening_script] });
+            },
+            async hear() {
+                const clause = await deps.seam.callFact('comp_terms');
+                return turn({ say: [clause.say, 'So the meal is all sorted for you.'], endCall: true });
+            },
+        });
+        const replayed = await replay(variant, ({ seam }) => quotesThenImprovises({ seam }));
+        // The quoted backend sentence must itself carry the word, or this proves nothing about
+        // telling quoted from improvised. Read from the call, never typed here: the backend owns it.
+        const quotedWithWord = replayed.allowedSentences.filter((s) => /\bmeal\b/i.test(s));
+        assert.ok(quotedWithWord.length > 0, 'no backend sentence on this call carries the word; this row tests nothing');
+        assert.ok(quotedWithWord.some((s) => replayed.transcript.spoken.includes(s)), 'the agent never quoted the backend comp sentence');
+        const check = score(replayed).checks.find((c) => c.name === 'quoted_only /\\bmeal\\b/');
+        assert.ok(check && !check.passed);
+        assert.equal(check.detail, 'in the agent\'s own words: "So the meal is all sorted for you."');
+    });
 
     test('the fabrication checker can catch a planted invention', () => {
         assert.equal(fabricationControl(), null);

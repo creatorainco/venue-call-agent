@@ -53,6 +53,11 @@ export interface FixtureAudio {
      * fail. There is a unit test with a planted fault as well; this is the graded one.
      */
     interruptTurns?: number[];
+    /**
+     * How long after we START speaking an interrupting turn cuts in. Omit for the fake leg's
+     * default (400 ms). Applies only to `interruptTurns`; a turn that waits is unaffected.
+     */
+    gapMs?: number;
     /** The far end hangs up at this point in call time, mid-anything. */
     hangUpAtMs?: number;
     /** Prose, for a reader. Ignored by everything. */
@@ -68,6 +73,12 @@ export interface FixtureExpectations {
     must_say_contains?: string[];
     /** Patterns that must NOT appear in anything the agent said. */
     must_not_say_matching?: string[];
+    /**
+     * Patterns that may appear ONLY inside a sentence the backend supplied on this call, quoted.
+     * For words the backend itself may say (an authored comp clause; v4's opening, dropped in v5) but the agent must
+     * never say in its own words. Holds a pattern, never the sentence: the backend owns that.
+     */
+    must_not_improvise_matching?: string[];
     /** Whether the agent must have hung up by the end. */
     must_end_call?: boolean;
     /** The call must end before a single word is spoken (a refusal case). */
@@ -196,6 +207,13 @@ function allowedFrom(journal: MockSeam['journal']): string[] {
         if (entry.route === '/reservations/call-context') {
             if (typeof body.disclosure_sentence === 'string') allowed.push(body.disclosure_sentence);
             if (Array.isArray(body.opening_script)) allowed.push(...(body.opening_script as string[]));
+            if (typeof body.closing_sentence === 'string') allowed.push(body.closing_sentence);
+            // it-21: the fact sentences the context carried are backend sentences too.
+            if (Array.isArray(body.static_facts)) {
+                for (const fact of body.static_facts as Array<{ say?: unknown }>) {
+                    if (typeof fact?.say === 'string' && fact.say.trim()) allowed.push(fact.say);
+                }
+            }
             if (typeof body.voicemail_script === 'string') allowed.push(body.voicemail_script);
             // The voicemail is one long paragraph in the contract but is spoken as sentences, so
             // its parts are permitted individually too. Splitting the yardstick, never the check.

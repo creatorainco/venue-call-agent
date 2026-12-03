@@ -37,9 +37,9 @@
  * `src/audio/format.ts` carries the reasoning and the warning. Nothing here restates 8000 or 160;
  * read them from there so the day a carrier is picked there is one line to change.
  *
- * WHAT THIS IS NOT. It is not a transport. `src/carrier/fakeLeg.ts` is the only implementation
- * that exists, it speaks to nobody, and it is what `npm run call` runs against. A real adapter is
- * a later, small file: parse the vendor's frames, call these methods.
+ * WHAT THIS IS NOT. It is not a transport. Two implementations exist: `src/carrier/fakeLeg.ts`
+ * speaks to nobody and is what `npm run call` runs against; `src/carrier/twilioLeg.ts` is the
+ * real adapter, a small file that parses Twilio's frames and calls these methods.
  */
 
 import { CARRIER_AUDIO } from '../audio/format.ts';
@@ -50,7 +50,9 @@ export type HangupReason =
     | 'far_end_hung_up'      // they hung up on us
     | 'timeline_exhausted'   // a fake leg ran out of script — a test artefact, never a real call
     | 'call_too_long'        // the cap in src/tuning/liveDefaults.ts
-    | 'transport_failed';    // the socket died under us. Not the same as either party leaving.
+    | 'transport_failed'     // the socket died under us. Not the same as either party leaving.
+    | 'seam_stopped'         // the backend refused or could not be reached, so we stopped
+    | 'internal_error';      // our own code threw; src/carrier/supervisor.ts closed the line anyway
 
 /**
  * One frame of telephone audio.
@@ -65,6 +67,16 @@ export interface CallLegEvents {
     inbound(frame: Frame): void;
     /** The call is over. Fires exactly once. */
     hangup(reason: HangupReason): void;
+    /**
+     * Everything written before `mark(name)` has PLAYED. Not "was sent": played.
+     *
+     * 🔴 A MARK DISCARDED BY `clear()` NEVER FIRES. Twilio echoes every pending mark when it is
+     * sent a `clear`, so on Twilio an echo after a clear looks exactly like a played mark. A
+     * Twilio adapter knows which marks were pending when it sent the clear and must swallow
+     * those echoes; forwarding them would tell `OutputGate` that a disclosure was heard when it
+     * was thrown away. A mark pending when the call ends never fires either.
+     */
+    marked(name: string): void;
 }
 
 export interface CallLeg {
@@ -93,6 +105,18 @@ export interface CallLeg {
 
     /** How many frames are queued and unplayed. The only honest measure of how rude an interrupt will be. */
     queuedFrames(): number;
+
+    /**
+     * Queue a named marker behind everything written so far. `marked(name)` fires once all of it
+     * has played.
+     *
+     * The fifth thing, and the one that is not true of every carrier: Twilio and Plivo echo a
+     * mark, Telnyx and Vonage document no equivalent. It is here anyway because "the disclosure
+     * was heard" is a claim about playout, and without an acknowledgement from the far side of
+     * the queue the only honest answer is "it was sent". A carrier with no mark needs its adapter
+     * to derive one from its own playout clock, and must say so.
+     */
+    mark(name: string): void;
 
     /** End the call from our side. Idempotent. */
     hangup(reason: HangupReason): Promise<void>;

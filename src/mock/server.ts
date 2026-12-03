@@ -43,6 +43,8 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { END_REASONS, EVENT_KINDS, MAX_TURN_CHARS, MAX_TURNS, STATIC_FACT_TOPICS, TURN_WIRE_FIELDS } from '../seam/types.ts';
+
 const FIXTURES = JSON.parse(
     readFileSync(fileURLToPath(new URL('./fixtures/scenarios.json', import.meta.url)), 'utf8'),
 ) as MockFixtures;
@@ -55,6 +57,12 @@ interface Scenario {
     refuse?: Record<string, string | undefined>;
     facts?: Record<string, FactShape>;
     context?: Record<string, unknown>;
+    /**
+     * it-05: what pb's call-answerer serves, poll by poll (Twilio AsyncAmd's raw `answered_by`).
+     * The n-th read returns the n-th value and the last one repeats. Absent: always null, which is
+     * what pb serves while the carrier has not decided or AMD is off.
+     */
+    amd?: Array<string | null>;
 }
 
 interface MockFixtures {
@@ -87,6 +95,8 @@ export interface MockSeamOptions {
     latencyMs?: number;
     /** When set, every route refuses this reason regardless of scenario — the whole-seam switch. */
     forceRefusal?: string;
+    /** Overrides every scenario's `amd` sequence, so a test can drive one verdict path. */
+    amd?: Array<string | null>;
 }
 
 export interface MockSeam {
@@ -101,7 +111,21 @@ const CONTRACT_ROUTES = new Set([
     '/reservations/call-context',
     '/reservations/call-fact',
     '/reservations/call-event',
+    '/reservations/call-answerer',
 ]);
+
+/** A fixed, synthetic time for a verdict on record. Never a real call's. */
+const MOCK_AMD_REPORTED_AT = '2026-01-01T00:00:00.000Z';
+
+/** pb's VenueCallAnswerer, built from one raw value exactly as venueCallAnswerer() builds it. */
+export function answererVerdictFor(answeredBy: string | null): Record<string, unknown> {
+    return {
+        answered_by: answeredBy,
+        machine: !!answeredBy && answeredBy.startsWith('machine_'),
+        message_end: !!answeredBy && answeredBy.startsWith('machine_end_'),
+        reported_at: answeredBy ? MOCK_AMD_REPORTED_AT : null,
+    };
+}
 
 const FACT_TOPICS = new Set(Object.keys(FIXTURES.default_facts));
 
@@ -136,8 +160,18 @@ async function readBody(req: IncomingMessage): Promise<unknown> {
 }
 
 function contextFor(scenario: Scenario, reservationId: string | undefined): Record<string, unknown> {
-    const ctx = { ...FIXTURES.default_context, ...(scenario.context ?? {}) };
+    const ctx: Record<string, unknown> = { ...FIXTURES.default_context, ...(scenario.context ?? {}) };
     if (reservationId) ctx.reservation_id = reservationId;
+    // it-21: like the backend, the context carries the call-fact answer for every topic but
+    // still_active, from the same source call-fact answers from, so the two cannot disagree.
+    // A scenario that sets `static_facts` itself (null for a backend from before it-21) wins.
+    if (!('static_facts' in (scenario.context ?? {}))) {
+        ctx.static_facts = STATIC_FACT_TOPICS
+            .map((topic) => { const fact = factFor(scenario, topic); return fact ? { ...fact, topic } : null; })
+            .filter((fact) => fact !== null);
+    } else if (ctx.static_facts === null) {
+        delete ctx.static_facts;
+    }
     return ctx;
 }
 
@@ -150,8 +184,29 @@ function eventSentence(body: { kind?: string; reason?: string }): string {
     return FIXTURES.event_sentences[keyed] ?? FIXTURES.event_sentences[body.kind ?? ''] ?? '';
 }
 
+/** Why a call_ended body would fail the backend's validation, or null when it would pass. */
+function callEndedProblem(body: Record<string, unknown>): string | null {
+    if (!Number.isInteger(body.seq) || (body.seq as number) < 0) return 'seq must be an integer >= 0';
+    if (!(END_REASONS as readonly string[]).includes(String(body.end_reason))) return `end_reason not in the contract: ${String(body.end_reason)}`;
+    if (typeof body.disclosure_heard !== 'boolean') return 'disclosure_heard must be a boolean';
+    if (!Array.isArray(body.turns)) return 'turns must be an array';
+    if (body.turns.length > MAX_TURNS) return `more than ${MAX_TURNS} turns`;
+    for (const turn of body.turns as Array<Record<string, unknown>>) {
+        if (turn?.speaker !== 'agent' && turn?.speaker !== 'venue') return 'a turn with no agent/venue speaker';
+        if (typeof turn.text !== 'string' || turn.text.length > MAX_TURN_CHARS) return `a turn text that is not a string of <= ${MAX_TURN_CHARS} chars`;
+        // Joi.object() refuses a key it does not list, so the stage timings are a 400 there today.
+        const unknown = Object.keys(turn).find((k) => !(TURN_WIRE_FIELDS as readonly string[]).includes(k));
+        if (unknown !== undefined) return `a turn key the backend does not accept: ${unknown}`;
+    }
+    return null;
+}
+
 export async function startMockSeam(options: MockSeamOptions = {}): Promise<MockSeam> {
     const journal: JournalEntry[] = [];
+    /** call_ended: the highest `seq` on record per booking, for the replay rule. */
+    const lastSeq = new Map<string, number>();
+    /** call-answerer: how many reads each booking has made, to walk its `amd` sequence. */
+    const amdReads = new Map<string, number>();
     const latency = Math.max(0, options.latencyMs ?? 0);
 
     const server = createServer((req, res) => {
@@ -171,6 +226,7 @@ export async function startMockSeam(options: MockSeamOptions = {}): Promise<Mock
         }
         if (route === '/__mock/reset' && req.method === 'POST') {
             journal.length = 0;
+            amdReads.clear();
             return send(res, 200, { reset: true });
         }
         if (route === '/__mock/scenarios' && req.method === 'GET') {
@@ -214,10 +270,37 @@ export async function startMockSeam(options: MockSeamOptions = {}): Promise<Mock
             return ok(res, route, name, body, { ...fact, topic });
         }
 
+        if (route === '/reservations/call-answerer') {
+            // A read, never a write, like pb's. The sequence is per booking (or per scenario).
+            const sequence = options.amd ?? scenario.amd ?? [null];
+            const key = parsed.reservationId ?? name;
+            const n = amdReads.get(key) ?? 0;
+            amdReads.set(key, n + 1);
+            const value = sequence.length ? sequence[Math.min(n, sequence.length - 1)] ?? null : null;
+            return ok(res, route, name, body, answererVerdictFor(value));
+        }
+
         // call-event
         const kind = String(body.kind ?? '');
-        if (!['unanswered_question', 'human_callback', 'answerer_reported'].includes(kind)) {
+        if (!(EVENT_KINDS as readonly string[]).includes(kind)) {
             return send(res, 400, { mock_error: `not an event kind in the contract: ${kind}` });
+        }
+        if (kind === 'call_ended') {
+            // The backend's Joi: all four fields required on call_ended, and the caps on turns. A
+            // malformed report is a 400 there, so it is a 400 here, not a quiet success.
+            const problem = callEndedProblem(body);
+            if (problem) return send(res, 400, { mock_error: `call_ended: ${problem}` });
+            // The same or an older seq is a no-op that writes nothing (the backend's replay rule).
+            const key = parsed.reservationId ?? name;
+            const seq = body.seq as number;
+            const last = lastSeq.get(key);
+            if (last !== undefined && seq <= last) {
+                return ok(res, route, name, body, { recorded: true, say: '', do_not_call: false, replay: true, transcript_id: null });
+            }
+            lastSeq.set(key, seq);
+            return ok(res, route, name, body, {
+                recorded: true, say: '', do_not_call: false, replay: false, transcript_id: `mock-transcript-${key}-${seq}`,
+            });
         }
         const stop = kind === 'human_callback' && body.reason === 'asked_to_stop_calling';
         return ok(res, route, name, body, {
