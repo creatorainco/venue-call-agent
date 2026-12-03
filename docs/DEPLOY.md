@@ -251,7 +251,7 @@ Each identity holds only what its one job needs, granted on the narrowest resour
 | identity | role | granted on | why |
 |---|---|---|---|
 | this repository, via the pool | `roles/iam.workloadIdentityUser` | the dispatch account | lets a `dev` push act as that account and nothing else |
-| the dispatch account | `cloudbuild.builds.create` (the project's custom build-starter role) | the project | starts a build; cannot change one |
+| the dispatch account | `cloudbuild.builds.create`, `.get`, `.list` and `.update` (the project's custom `ciBuildStarter` role, read 2026-12-03) | the project | starts a build and reads it; `.update` also lets it cancel one |
 | the dispatch account | `roles/cloudbuild.builds.viewer` | the project | reads build status. The workflow starts the build with `--async` and ends (TASK-2369, CI cost), so a failed deploy shows in Cloud Build at the link the step prints, not as a red run |
 | the dispatch account | `roles/iam.serviceAccountUser` | `venue-call-build@` only | names the build identity on the build |
 | `venue-call-build@` | `roles/artifactregistry.writer` | the one repository | pushes the image |
@@ -352,7 +352,7 @@ review of the `dev` commits. None was run on 2026-11-15.
    only, and `roles/logging.logWriter` on the project. Its `roles/run.developer` on the one service
    comes in step 6, once the service exists.
 4. **The dispatch identity** `ci-dispatch-vca-prod@`, with the project's custom `ciBuildStarter`
-   role (`cloudbuild.builds.create` only), `roles/cloudbuild.builds.viewer`, and
+   role (`cloudbuild.builds.create`, `.get`, `.list` and `.update`, read 2026-12-03; the role is shared, so it is not narrowed here), `roles/cloudbuild.builds.viewer`, and
    `roles/iam.serviceAccountUser` on `venue-call-build-prod@` only.
 5. **Federation.** On the `github-ci` pool's `creatorainco` provider, in this order, so that no
    moment exists in which a `main` push is admitted while the dev dispatcher still answers to the
