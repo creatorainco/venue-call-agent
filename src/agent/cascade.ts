@@ -21,7 +21,7 @@ import type { IntentClassifier } from './intent.ts';
 import { createVertexClassifier, INTENT_ORIGIN } from './intent.ts';
 import { createCascadeAgent } from './cascadeAgent.ts';
 import type { Tts } from '../speech/tts.ts';
-import { createTts, preconnect, TTS_ORIGIN } from '../speech/tts.ts';
+import { createTts, preconnect, probeTts, TTS_ORIGIN } from '../speech/tts.ts';
 import type { SpeechStreamFactory } from '../speech/stt.ts';
 import { createAdcSpeechStreamFactory } from '../speech/stt.ts';
 
@@ -46,6 +46,22 @@ export interface CascadeRuntime {
     preconnect?(): Promise<void>;
     /** The per-call half: an agent bound to one call's seam client (and, live, its accepted context). */
     agentFor(seam: SeamClient, context?: CallContext): CallAgent;
+    /**
+     * /ready's checks (src/server/ready.ts): one free, authenticated request per speech client, on
+     * the same token source and client a call uses. No call session, no audio. Absent on a fake.
+     */
+    readyChecks?: {
+        tts(timeoutMs: number): Promise<void>;
+        stt(timeoutMs: number): Promise<void>;
+    };
+}
+
+/** A recogniser injected without a probe: /ready cannot prove it, so it does not pass it. */
+export class ReadyCheckMissing extends Error {
+    constructor() {
+        super('this speech factory has no readiness probe');
+        this.name = 'ReadyCheckMissing';
+    }
 }
 
 export async function startCascade(clients: CascadeClients = {}): Promise<CascadeRuntime> {
@@ -65,6 +81,10 @@ export async function startCascade(clients: CascadeClients = {}): Promise<Cascad
         intents,
         preconnect: () => preconnect(PRECONNECT_ORIGINS, clients.fetchImpl),
         agentFor: (seam, context) => createCascadeAgent({ seam, intents, log, ...(context ? { context } : {}) }),
+        readyChecks: {
+            tts: (timeoutMs) => probeTts({ tokens, timeoutMs, ...fetchOpt }),
+            stt: (timeoutMs) => speech.probe ? speech.probe(timeoutMs) : Promise.reject(new ReadyCheckMissing()),
+        },
     };
 }
 

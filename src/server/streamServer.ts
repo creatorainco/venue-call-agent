@@ -9,6 +9,9 @@
  *     probe is `/health`; `/healthz` stays for local runs and existing callers. With `onHealth` set
  *     (main.ts: the warmer) the 200 waits for it, at most `healthWaitMs`, so a cold process warms
  *     while the probe's request holds the CPU.
+ *   - `GET /ready` (and HEAD) answers 200 `{ready:true,checks}` only when `onReady` (main.ts: one
+ *     free request per speech client, cached a minute) says every check passed, else 503 with each
+ *     failed check's error class. Without `onReady` it is a 404, like any other path.
  *   - A WebSocket upgrade is accepted only on exactly `/stream`: no other path, no query string.
  *     Carrier and proxy logs keep URLs, so a token in one would already be a leak.
  *   - At most `MAX_PREAUTH_SOCKETS` sockets per instance may be waiting for the backend's yes,
@@ -39,9 +42,12 @@ import { TwilioLeg } from '../carrier/twilioLeg.ts';
 import type { StreamStart, TwilioLegOptions } from '../carrier/twilioLeg.ts';
 import type { HangupReason } from '../carrier/leg.ts';
 import { SEAM_TIMEOUT_MS } from '../tuning/liveDefaults.ts';
+import type { ReadyReport } from './ready.ts';
 
 /** Cloud Run's front end swallows `/healthz` on run.app URLs (a Google 404), so `/health` is the deployed probe. */
 const HEALTH_PATHS: ReadonlySet<string> = new Set(['/health', '/healthz']);
+/** The deploy's readiness probe: speech starts. Never Cloud Run's startup check (that is /health). */
+export const READY_PATH = '/ready';
 
 /** The default bound on `onHealth`; main.ts passes its own `HEALTH_WARM_WAIT_MS`. */
 export const HEALTH_WAIT_MS = 2500;
@@ -117,6 +123,11 @@ export interface StreamServerOptions {
     onHealth?: () => Promise<void>;
     /** The bound on `onHealth`. Defaults to `HEALTH_WAIT_MS`. */
     healthWaitMs?: number;
+    /**
+     * GET/HEAD /ready: 200 when the report is ready, else 503. Must not reject; a rejection is a 503.
+     * Bounded by the callee (src/server/ready.ts). Unset, /ready is a 404.
+     */
+    onReady?: () => Promise<ReadyReport>;
     seamTimeoutMs?: number;
     /** Injectable for tests. Defaults to the global fetch. */
     fetchImpl?: typeof fetch;
@@ -212,6 +223,30 @@ export function createStreamServer(options: StreamServerOptions): StreamServer {
                 if (res.writableEnded || res.destroyed) return;
                 res.writeHead(draining ? 503 : 200, { 'Content-Length': '0' }).end();
             });
+            return;
+        }
+        if ((req.method === 'GET' || req.method === 'HEAD') && req.url === READY_PATH && options.onReady) {
+            const send = (report: ReadyReport): void => {
+                if (res.writableEnded || res.destroyed) return;
+                const body = JSON.stringify({ ready: report.ready, checks: report.checks });
+                res.writeHead(report.ready ? 200 : 503, {
+                    'Content-Type': 'application/json',
+                    'Content-Length': Buffer.byteLength(body),
+                    'Cache-Control': 'no-store',
+                });
+                res.end(req.method === 'HEAD' ? undefined : body);
+            };
+            if (draining) return send({ ready: false, checks: { server: 'draining' } });
+            let pending: Promise<ReadyReport>;
+            try {
+                pending = options.onReady();
+            } catch (error) {
+                pending = Promise.reject(error);
+            }
+            void pending.then(
+                (report) => send(draining ? { ready: false, checks: { server: 'draining' } } : report),
+                (error: unknown) => send({ ready: false, checks: { ready: errorClass(error) } }),
+            );
             return;
         }
         res.writeHead(404, { 'Content-Length': '0' }).end();

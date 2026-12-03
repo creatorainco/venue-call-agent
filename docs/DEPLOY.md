@@ -404,6 +404,17 @@ review of the `dev` commits. None was run on 2026-11-15.
 there is no traffic, because no Twilio number points at it. Repointing a number is a separate
 ask-then-run at the release, and the first production call is the operator's Arm.
 
+**After every production deploy, `GET /ready` must answer 200.** /health answers 200 even when the
+speech clients cannot start (a runtime identity without `roles/speech.client`, the API off), and
+then every call ends with `internal_error`. /ready waits for the cascade and makes one free,
+authenticated request per speech client: synthesis `voices.list` and recognition
+`listRecognizers` (one page of one). It places no call, opens no call session and touches no
+audio. It answers `200 {"ready":true,"checks":{"tts":"ok","stt":"ok"}}`, or 503 with each failed
+check's error class (for example `"stt":"PERMISSION_DENIED"`); `docs/RUNBOOK.md` §3.1 says what to
+check first. Google charges nothing for either request. A result is reused for 60 seconds, so
+repeated probes add no load. Keep /ready out of the Cloud Run startup probe and the uptime check,
+which stay on /health: a probe to a service scaled to zero starts an instance.
+
 ### 7.3 Stopping it, and going back
 
 The kill rungs are `docs/RUNBOOK.md` §1; the production ones name `venue-call-agent`. A bad
