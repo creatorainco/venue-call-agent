@@ -33,6 +33,11 @@
  * warmer and waits for it, at most `HEALTH_WARM_WAIT_MS`, before its 200; once warm it answers at
  * once. The warm-up also renders the backend's disclosure (src/agent/warmSentences.ts), the first
  * sentence every call says.
+ *
+ * 🔴 /ready IS THE DEPLOY'S PROOF THAT SPEECH STARTS (TASK-3752, 2026-12-03). /health answers 200
+ * whatever the speech clients do. `GET /ready` waits for the cascade and runs one free,
+ * authenticated request per speech client (src/server/ready.ts), cached a minute, and answers 503
+ * naming the failed check's error class. It places no call and opens no call session.
  */
 
 import { loadConfig } from '../config.ts';
@@ -40,11 +45,13 @@ import { isEntryPoint } from '../harness/fixtures.ts';
 import { CallSupervisor } from '../carrier/supervisor.ts';
 import { createStreamServer } from './streamServer.ts';
 import type { AuthorizedCall, StreamServer } from './streamServer.ts';
-import { startCascade } from '../agent/cascade.ts';
+import { ReadyCheckMissing, startCascade } from '../agent/cascade.ts';
 import type { CascadeRuntime } from '../agent/cascade.ts';
 import { FIXED_PHRASES } from '../agent/phrases.ts';
 import { BACKEND_FIRST_SENTENCES } from '../agent/warmSentences.ts';
 import { liveCall } from '../carrier/call.ts';
+import { createReadiness } from './ready.ts';
+import type { ReadyCheck, ReadyReport } from './ready.ts';
 
 /**
  * Cloud Run allows ten seconds between SIGTERM and SIGKILL. A live call gets most of that to end
@@ -104,7 +111,12 @@ export interface Session {
     onUpgrade?: () => void;
     /** Awaited (bounded) by GET/HEAD /health before its 200, so the probe holds the CPU for the warm-up. */
     onHealth?: () => Promise<void>;
+    /** GET/HEAD /ready: whether the speech clients a call would use start. Never rejects. */
+    onReady?: () => Promise<ReadyReport>;
 }
+
+/** /ready on a process with no backend named: no cascade, so no speech, so never ready. */
+export const SPEECH_DISABLED_REPORT: ReadyReport = { ready: false, checks: { cascade: 'disabled' } };
 
 export interface ServerDeps {
     /** Builds the per-process cascade. Defaults to `startCascade()` over ADC; tests inject a fake. */
@@ -128,17 +140,41 @@ export function selectStartCall(env: NodeJS.ProcessEnv, deps: ServerDeps = {}): 
 
 /** `selectStartCall` plus the upgrade hook that warms a cold process inside a request. */
 export function selectSession(env: NodeJS.ProcessEnv, deps: ServerDeps = {}): Session {
-    if (!speechEnabled(env)) return { startCall: noAgentSession };
+    if (!speechEnabled(env)) return { startCall: noAgentSession, onReady: async () => SPEECH_DISABLED_REPORT };
     const log = deps.log ?? ((line: string) => { process.stderr.write(`${line}\n`); });
     const runtime = (deps.cascade ?? (() => startCascade({ log })))();
     runtime.catch((error: unknown) => { log(`cascade_unavailable ${errorClass(error)}`); });
     // Best effort and never thrown: a cold first sentence is slower, not broken.
     const warmer = createWarmer(runtime, log);
     void warmer.ensure();
+    const readiness = createReadiness({ tts: readyCheck(runtime, 'tts'), stt: readyCheck(runtime, 'stt') }, { log });
     return {
         startCall: cascadeSession(runtime, CASCADE_READY_MS, warmer),
         onUpgrade: () => { void warmer.ensure(); },
         onHealth: () => warmer.ensure(),
+        onReady: () => readiness.check(),
+    };
+}
+
+/** The cascade did not start (no ADC, no project, the library would not load). */
+export class CascadeUnavailable extends Error {
+    constructor() {
+        super('the cascade did not start');
+        this.name = 'CascadeUnavailable';
+    }
+}
+
+/** One /ready check: wait for the cascade (inside the check's bound), then run its probe. */
+function readyCheck(runtime: Promise<CascadeRuntime>, name: 'tts' | 'stt'): ReadyCheck {
+    return async (timeoutMs: number) => {
+        let rt: CascadeRuntime;
+        try {
+            rt = await runtime;
+        } catch {
+            throw new CascadeUnavailable(); // its class is logged once, as `cascade_unavailable`.
+        }
+        if (!rt.readyChecks) throw new ReadyCheckMissing();
+        await rt.readyChecks[name](timeoutMs);
     };
 }
 
@@ -250,6 +286,7 @@ export async function startServer(
         startCall: session.startCall,
         ...(session.onUpgrade ? { onUpgrade: session.onUpgrade } : {}),
         ...(session.onHealth ? { onHealth: session.onHealth, healthWaitMs: HEALTH_WARM_WAIT_MS } : {}),
+        ...(session.onReady ? { onReady: session.onReady } : {}),
     });
     const port = await stream.listen(config.port, '0.0.0.0');
     return { stream, port };

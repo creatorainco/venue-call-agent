@@ -35,9 +35,13 @@ export class TtsRefused extends Error {
 }
 
 export class TtsUnavailable extends Error {
-    constructor(detail: string) {
+    /** The HTTP status Google answered with, when it answered. /ready reports it as `HTTP_<status>`. */
+    readonly status: number | undefined;
+
+    constructor(detail: string, status?: number) {
         super(`tts unavailable: ${detail}`);
         this.name = 'TtsUnavailable';
+        this.status = status;
     }
 }
 
@@ -142,7 +146,7 @@ export function createTts(options: TtsOptions): Tts {
                     : String((error as Error)?.message ?? error);
                 throw new TtsUnavailable(detail);
             }
-            if (!response.ok) throw new TtsUnavailable(`HTTP ${response.status}`);
+            if (!response.ok) throw new TtsUnavailable(`HTTP ${response.status}`, response.status);
             const body = response.json().catch(() => null) as Promise<{ audioContent?: unknown } | null>;
             payload = await Promise.race([body, timedOut]);
         } finally {
@@ -182,6 +186,32 @@ export function createTts(options: TtsOptions): Tts {
             return requests;
         },
     };
+}
+
+export const TTS_VOICES_ENDPOINT = 'https://texttospeech.googleapis.com/v1/voices';
+
+/**
+ * /ready's synthesis check: one authenticated `voices.list` for the pinned language, with the same
+ * ADC token synthesis uses. Google does not charge for it, it synthesises nothing, and it fails
+ * the way synthesis would when the runtime identity cannot use the API (no token, the API off,
+ * a refused project). The body is discarded unread. Throws `TtsUnavailable` with the status.
+ */
+export async function probeTts(options: {
+    tokens: Pick<TokenSource, 'token'>;
+    fetchImpl?: typeof fetch;
+    timeoutMs: number;
+    languageCode?: string;
+}): Promise<void> {
+    const doFetch = options.fetchImpl ?? fetch;
+    const token = await options.tokens.token();
+    const url = `${TTS_VOICES_ENDPOINT}?languageCode=${encodeURIComponent(options.languageCode ?? TTS.languageCode)}`;
+    const response = await doFetch(url, {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(options.timeoutMs),
+    });
+    await response.body?.cancel().catch(() => {});
+    if (!response.ok) throw new TtsUnavailable(`HTTP ${response.status}`, response.status);
 }
 
 /** How long a preconnect may take before it is given up: it is an optimisation, never a gate. */

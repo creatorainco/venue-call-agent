@@ -97,6 +97,27 @@ service's error rate on the Cloud Run page and search its log for `call_failed`,
 
 The policy files, their apply script and what to do when each one fires: [ops/monitoring/README.md](../ops/monitoring/README.md) (it-08; written, applied only by `APPLY=1 bash ops/monitoring/apply.sh`).
 
+### 3.1 `GET /ready` answers 503
+
+A 503 from /ready means a call on this revision would not get speech: it would end with
+`internal_error`, though /health still answers 200. The body names each failed check and its error
+class, never a message. The same classes are in the service log as `ready_check_failed <check>
+<class>`. A result is reused for 60 seconds, so a fix shows within a minute.
+
+| class | means |
+|---|---|
+| `PERMISSION_DENIED`, `HTTP_403` | the runtime identity may not use the API |
+| `UNAUTHENTICATED`, `HTTP_401` | no usable token from the metadata server |
+| `CascadeUnavailable` | the cascade did not start (no ADC, no project id, a library that would not load); the boot log has `cascade_unavailable <class>` |
+| `ReadyTimeout` | a check took over 3 seconds |
+| `disabled` (as `cascade`) | `CREATORAIN_API_BASE_URL` is not set, so the process never starts speech |
+
+First check: the runtime service account's roles. On the project, `venue-call-runtime-prod@`
+(dev: `venue-call-runtime@`) must hold `roles/speech.client` and `roles/aiplatform.user`
+(`docs/DEPLOY.md` §7.2 step 2). Then check that the Speech-to-Text and Text-to-Speech APIs are
+enabled on the project. Granting a role is an infrastructure change, so it is ask-then-run.
+/ready does not test the intent model, so `roles/aiplatform.user` is checked by hand.
+
 ## 4. What must never appear in a log
 
 No log line, in this service or in pb, carries a word anybody said on a call: not the venue's,

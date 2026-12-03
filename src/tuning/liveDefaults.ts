@@ -193,6 +193,20 @@ export const SEAM_TIMEOUT_MS = 2500;
 export const MAX_CALL_SECONDS = 360;
 
 /**
+ * /ready (src/server/ready.ts): the bound on one readiness check, including the wait for the
+ * cascade to start. A few seconds: a probe the runtime cannot answer in that time would also miss a
+ * call's first sentence, and the service runs at concurrency 1, so /ready holds the instance's one
+ * slot while it runs.
+ */
+export const READY_CHECK_TIMEOUT_MS = 3000;
+
+/**
+ * How long a /ready result, pass or fail, is reused. A probe loop then costs one run a minute per
+ * instance, and a deploy check still sees a fresh answer within a minute of a fix.
+ */
+export const READY_CACHE_MS = 60_000;
+
+/**
  * What the tuning run must report, so two runs are comparable.
  *
  * p50 alone hides the calls that went wrong; a mean hides them completely. The number that

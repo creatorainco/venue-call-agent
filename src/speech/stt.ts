@@ -34,6 +34,34 @@ export interface SpeechStreamFactory {
     /** The full recognizer resource name: `projects/<p>/locations/<l>/recognizers/_`. */
     readonly recognizer: string;
     open(): RecognizeStream;
+    /**
+     * /ready's recognition check: one authenticated `listRecognizers` (one page of one) on the
+     * recogniser's own client and location. No stream, no audio, no charge; it fails when the
+     * runtime identity lacks `roles/speech.client` (which holds `speech.recognizers.list`) or the
+     * API is off. Optional so a test's fake factory need not have one.
+     */
+    probe?(timeoutMs: number): Promise<void>;
+}
+
+/** The slice of the v2 `SpeechClient` the factory uses. Injected by tests. */
+export interface SpeechClientLike {
+    _streamingRecognize(): unknown;
+    listRecognizers(
+        request: { parent: string; pageSize: number },
+        options: { autoPaginate: false; timeout: number },
+    ): Promise<unknown>;
+}
+
+/** A factory over one v2 client, for one project and location. */
+export function speechStreamFactory(client: SpeechClientLike, projectId: string, location: string = STT.location): SpeechStreamFactory {
+    const parent = `projects/${projectId}/locations/${location}`;
+    return {
+        recognizer: `${parent}/recognizers/_`,
+        open: () => client._streamingRecognize() as RecognizeStream,
+        probe: async (timeoutMs: number) => {
+            await client.listRecognizers({ parent, pageSize: 1 }, { autoPaginate: false, timeout: timeoutMs });
+        },
+    };
 }
 
 export interface StreamingSttOptions {
@@ -193,9 +221,5 @@ export class StreamingStt {
 export async function createAdcSpeechStreamFactory(projectId: string, location: string = STT.location): Promise<SpeechStreamFactory> {
     const speech = await import('@google-cloud/speech');
     const client = new speech.v2.SpeechClient({ apiEndpoint: `${location}-speech.googleapis.com` });
-    const recognizer = `projects/${projectId}/locations/${location}/recognizers/_`;
-    return {
-        recognizer,
-        open: () => client._streamingRecognize() as unknown as RecognizeStream,
-    };
+    return speechStreamFactory(client as unknown as SpeechClientLike, projectId, location);
 }
