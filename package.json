@@ -32,7 +32,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@google-cloud/speech": "8.2.1",
+    "@google-cloud/speech": "8.3.0",
     "google-auth-library": "11.3.4",
     "ws": "8.23.0"
   }
